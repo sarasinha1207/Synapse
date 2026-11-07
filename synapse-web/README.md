@@ -25,7 +25,7 @@ npm run dev          # http://localhost:3000
 | Script | Purpose |
 |---|---|
 | `npm run dev` | Development server |
-| `npm run build` | Production build (downloads the Outfit and Orbitron Google fonts once, so it needs internet) |
+| `npm run build` | Production build (downloads the Inter and Plus Jakarta Sans Google fonts once, so it needs internet) |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |

@@ -1,6 +1,6 @@
-# STC club websites: shared UI system and the Synapse site
+# Synapse Website
 
-Website UI/UX work for **Synapse** (the AI/ML club, TATVA wing, Student Technical Council, IIT Patna), plus the shared **STC UI** design system that keeps every STC club and event site looking like one family.
+Website UI/UX work for **Synapse** (the AI/ML club, TATVA wing, Student Technical Council, IIT Patna)
 
 ## The Synapse site: four pages
 

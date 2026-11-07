@@ -48,8 +48,8 @@ tokens.css  ->  <club>/theme.css  ->  <event>/skin.css
 
 | | |
 |---|---|
-| Body family | **Outfit** (Google Fonts), weights 400, 500, 600, 700. Same family as the STC site |
-| Display family | **Space Grotesk** (Google Fonts), weights 600 and 700: page titles and section headings (h1, h2) only, so headings read differently from body text. Token `--stc-font-display`, utility `font-display` |
+| Body family | **Inter** (Google Fonts), variable weight 100 to 900 (400, 500, 600 used). Paragraphs, buttons, labels, forms, navigation |
+| Display family | **Plus Jakarta Sans** (Google Fonts), variable weight 200 to 800 (600 to 800 used): every heading (h1 to h4) and the club wordmark, so headings read differently from body text. Token `--stc-font-display`, utility `font-display`; a base style in `globals.css` applies it to all h1 to h4 |
 | Fallback stack | `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` |
 | Mono (event skins only) | `ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace` |
 
@@ -57,11 +57,11 @@ Each heading level is clearly larger than the next, so the hierarchy is visible 
 
 | Role | Font | Size | Weight | Line height | Tracking | Colour |
 |---|---|---|---|---|---|---|
-| Hero heading (h1, home) `text-hero` | Space Grotesk | `clamp(2.75rem, 1.5rem + 5vw, 4.75rem)` (44 to 76 px) | 700 | 1 | -0.035em | ink |
-| Page title (h1, inner pages) `text-title` | Space Grotesk | `clamp(2.25rem, 1.5rem + 3.4vw, 3.5rem)` (36 to 56 px) | 700 | 1.05 | -0.03em | ink |
-| Section heading (h2) `text-h2` | Space Grotesk | `clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem)` (28 to 40 px) | 600 | 1.12 | -0.02em | ink |
-| Card title (h3) `text-h3` | Outfit | 1.375rem (22 px) | 600 | 1.25 | -0.005em | ink |
-| Small card title / footer column (h4) `text-h4` | Outfit | 1.0625rem (17 px) | 600 | 1.3 | normal | ink |
+| Hero heading (h1, home) `text-hero` | Plus Jakarta Sans | `clamp(2.75rem, 1.5rem + 5vw, 4.75rem)` (44 to 76 px) | 700 | 1 | -0.035em | ink |
+| Page title (h1, inner pages) `text-title` | Plus Jakarta Sans | `clamp(2.25rem, 1.5rem + 3.4vw, 3.5rem)` (36 to 56 px) | 700 | 1.05 | -0.03em | ink |
+| Section heading (h2) `text-h2` | Plus Jakarta Sans | `clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem)` (28 to 40 px) | 600 | 1.12 | -0.02em | ink |
+| Card title (h3) `text-h3` | Plus Jakarta Sans | 1.375rem (22 px) | 600 | 1.25 | -0.005em | ink |
+| Small card title / footer column (h4) `text-h4` | Plus Jakarta Sans | 1.0625rem (17 px) | 600 | 1.3 | normal | ink |
 | Lead paragraph | 1.125rem (18 px) | 400 | 1.6 | normal | ink-2 |
 | Body | 1rem (16 px) | 400 | 1.6 | normal | ink-2 |
 | Small / UI text | 0.875rem (14 px) | 500 | 1.25 | normal | ink-2 or muted |
@@ -203,13 +203,13 @@ The standard page section: top and bottom padding from 3.3, content inside the c
 
 | Tone | Background | Use |
 |---|---|---|
-| `white` | white | Quiet content |
-| `soft` | pale grey | Quiet content, alternating with white |
-| `tint` | `--brand-tint` (pale brand colour) | To lift a section, for example the focus areas |
-| `dark` | `ink` with a soft `--brand` glow in the top-right corner | One strong band per page (for example the team). Never the last section, because the footer is dark too. The section heading switches to white text, `on-dark-muted` description and `--brand-on-dark` accent words; cards stay white |
+| `white` | gradient: white to `--brand` at 12%, 135 degrees, plus a `--brand` glow (20%) in the bottom-right corner | Quiet content |
+| `soft` | gradient: pale grey (ink at 9%) to `soft`, 135 degrees, plus a `--brand` glow (18%) in the top-left corner | Quiet content, alternating with white |
+| `tint` | gradient: `--brand` at 9% to `--brand` at 28%, 135 degrees, plus a `--brand` glow (22%) in the bottom-left corner | To lift a section, for example the focus areas |
+| `dark` | gradient: `ink` to a deep brand blue (`ink` 58% + `--brand`), 135 degrees, plus a strong `--brand` glow (55%) in the top-right corner | One strong band per page (for example the team). Never the last section, because the footer is dark too. The section heading switches to white text, `on-dark-muted` description and `--brand-on-dark` accent words; cards stay white |
 
 ### 4.14 Page header (`page-header.tsx`)
-The opening band of every **inner** page (Resources, Contact...): centred eyebrow pill, two-tone h1 at section-heading size (30 to 48 px), one lead paragraph, on the same white-to-`soft` gradient with the faint brand glow as the home hero. The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
+The opening band of every **inner** page (Resources, Contact...): centred eyebrow pill, two-tone h1 at page-title size (36 to 56 px), one lead paragraph, on the same pale brand-colour background as the home hero (`bg-hero`: `--brand-tint` deepening to `--brand` at 24%, with a brand glow). On this background the eyebrow pill turns white with a `--brand-line` border (`onTint`), as it does in a `tint` section. The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
 
 ### 4.15 Info row, event card, resource card and filter chips (`info-row.tsx`, `event-card.tsx`, `resource-card.tsx`, `filter-chips.tsx`)
 **Info row.** One fact with its own icon: a 36 px rounded tile in `--brand-tint` holding an 18 px `--brand` icon, then a label (label style, `muted`) above the value (500 weight, `ink`). In "icon only" mode the caption is hidden visually (screen readers still read it) and only the icon and value show; long values such as file names wrap instead of spilling out of the card. Every row of every card uses it, so each kind of information has the same icon everywhere (speaker = microphone, date = calendar, time = clock, platform = screen, document = file, category = tag).
@@ -249,7 +249,7 @@ A club site has **four pages**: Home, Events, Resources and Contact Us. The nav 
 ### 5.1 Club home page
 Section backgrounds change from one block to the next (white, `tint`, `dark`, `soft`; see the Section component for the tones):
 
-1. **Hero** (white to `soft` gradient, a faint dot grid and a soft `--brand-tint-2` glow), **left-aligned in two columns**: on the left an eyebrow, two-tone h1, lead paragraph, primary + secondary button, and a divider with three icon highlights; on the right the club's artwork in two faint rings with two small floating tags. On phones the artwork stacks beneath the text
+1. **Hero** (pale brand-colour background: `--brand-tint` deepening to `--brand-tint-2`, a faint dot grid and a brand glow; the highlight icons sit in white tiles), **left-aligned in two columns**: on the left an eyebrow, two-tone h1, lead paragraph, primary + secondary button, and a divider with three icon highlights; on the right the club's artwork in two faint rings with two small floating tags. On phones the artwork stacks beneath the text
 2. **About** (white), **left-aligned in two columns**: eyebrow, two-tone h2, a larger lead paragraph and a supporting paragraph; beside them an "At a glance" card whose rows (council, wing, focus) each have an icon and divider lines
 3. **Key focus areas** (`tint`): centred heading and eight icon cards in fixed columns (1, then 2 across, then 4 across = two even rows) so no card is left alone on a row
 4. **Events** (white): heading and the next few **upcoming** event cards, with a "See all events" link (or a short note when none are upcoming)
@@ -360,7 +360,7 @@ Tailwind theme tokens (utilities such as `bg-brand-tint`, `text-ink`, `rounded-s
 
 ### 8.4 Starting a new club site
 1. Copy `src/stc-ui/` and `src/lib/utils.ts` unchanged. (Until a shared package exists, shared changes are made once and re-copied; do not fork the files.)
-2. Load Outfit with `next/font`, exposing it as `--font-outfit`.
+2. Load Inter with `next/font`, exposing it as `--font-inter`, and Plus Jakarta Sans, exposing it as `--font-jakarta`.
 3. Create `src/<club>/theme.css` containing `[data-club="<club>"] { --brand: ...; }`, and put the club logo in `src/<club>/assets/`.
 4. Import `tokens.css` then the theme in `globals.css`; set `data-club="<club>"` on `<html>`.
 5. Write each page from the shared components, keeping the copy in typed content files (one per page) so editing text never means editing components. Put the nav and footer in `layout.tsx` so every page gets them.
@@ -402,7 +402,8 @@ Tailwind theme tokens (utilities such as `bg-brand-tint`, `text-ink`, `rounded-s
 | Version | Date | Notes |
 |---|---|---|
 | 0.1 | 2026-11-05 | First draft: tokens, 11 components, club-home pattern, event-skin rules, accessibility baseline. Reference implementation built for Synapse |
-| 0.8 | 2026-11-08 | (branch `Improvement`) Display font Space Grotesk for h1 and h2; new heading scale (hero, title, h2, h3, h4) with larger steps; Section `tone` prop (white, soft, tint, dark) and the `--brand-on-dark` token; section padding, card padding and grid gaps reduced |
+| 0.9 | 2026-11-08 | (branch `Improvement`) Fonts replaced: Inter for body text, Plus Jakarta Sans for all headings and the wordmark (Outfit, Space Grotesk and Orbitron removed). Every section tone, and the footer, is now a gradient. The hero and page headers use a pale brand-colour background |
+| 0.8 | 2026-11-08 | (branch `Improvement`) Display font for h1 and h2; new heading scale (hero, title, h2, h3, h4) with larger steps; Section `tone` prop (white, soft, tint, dark) and the `--brand-on-dark` token; section padding, card padding and grid gaps reduced |
 | 0.7 | 2026-11-07 | Added the person card (4.18) and a Team section on the home page, between Events and Where we belong; section backgrounds re-alternated |
 | 0.6 | 2026-11-05 | Home hero and About redesigned: left-aligned two-column layouts instead of centred stacks. Hero gains a dot-grid backdrop, a framed emblem with floating tags and three icon highlights; About gains a lead paragraph and an "At a glance" card |
 | 0.5 | 2026-11-05 | Everything centred: section headings, page headers, the home hero and About, the filter row, and all card grids via the new card grid component (4.17); resource cards narrower (about 350 px) with 20 px padding |

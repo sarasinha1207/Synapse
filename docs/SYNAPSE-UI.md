@@ -19,7 +19,7 @@ Synapse is **layer 2** in the STC UI model: it supplies a colour, a logo and its
 |---|---|---|
 | Colour | `--brand` = Synapse blue (section 3) | All neutrals, derived tints, contrast rules |
 | Identity | Emblem, gradient wordmark, tagline (section 2) | STC badge, nav and footer structure |
-| Content | All page copy (section 6) | Fonts (Outfit body, Space Grotesk headings), type scale, spacing, radius, shadows |
+| Content | All page copy (section 6) | Fonts (Inter body, Plus Jakarta Sans headings), type scale, spacing, radius, shadows |
 | Layout | Which sections appear, and their order (section 5) | Every component and its behaviour |
 
 If something is not listed in the left column, do not customise it for Synapse; change it in STC UI instead so every club benefits.
@@ -42,7 +42,7 @@ The emblem and the STC logo were copied from the STC website (`/DomainCards/Syna
 
 ### 2.2 Wordmark
 - Text: **SYNAPSE** (uppercase), set as live text, not an image.
-- Font: **Orbitron**, bold (700), from Google Fonts. Used for the wordmark and nowhere else. (It replaced Michroma, whose single light weight looked thin at nav size.)
+- Font: **Plus Jakarta Sans**, extra bold (800), uppercase, 0.08em letter spacing, from Google Fonts. It is the same display font the site uses for all headings. (It replaced Orbitron, which replaced Michroma.)
 - Size: 17 px in the nav and footer; letter-spacing 0.06em; line height 1.1.
 - Fill: a left-to-right gradient, `linear-gradient(90deg, #118CE5 0%, #9142F6 90%)` (blue to violet), applied to the text with `background-clip: text`. These are the colours used by the wordmark on the club's STC page.
 - The gradient belongs to the wordmark only. Do not use it for buttons, backgrounds, headings or body text.
@@ -121,7 +121,7 @@ Synapse has **four pages**. The nav (Home, Events, Resources, and a **Contact Us
 
 | Section | Anchor | Background | Content | Status |
 |---|---|---|---|---|
-| Hero | - | white to `soft` + dot grid + glow | Left: eyebrow "AI · ML · Deep Learning Club", h1, lead, buttons "Explore resources" and "Ask a doubt", three highlights (Hands-on projects, Shared revision material, Webinars & quizzes). Right: the emblem card in two rings with tags "TATVA wing" and "STC · IIT Patna" | Headline is draft |
+| Hero | - | pale brand blue (`--brand-tint` deepening to `--brand-tint-2`) + dot grid + glow | Left: eyebrow "AI · ML · Deep Learning Club", h1, lead, buttons "Explore resources" and "Ask a doubt", three highlights (Hands-on projects, Shared revision material, Webinars & quizzes). Right: the emblem card in two rings with tags "TATVA wing" and "STC · IIT Patna" | Headline is draft |
 | About | `#about` | white | Left: a lead paragraph and a supporting paragraph. Right: an "At a glance" card (Council, Wing, Focus, each with an icon) | Facts and first paragraph from the STC site; second paragraph is draft |
 | Key focus areas | `#focus` | `tint` | Eight cards: AI & machine learning, Deep learning, Python & libraries, Computer vision, Natural language processing, Projects & research, Webinars & talks, Revision & practice | AI & ML, deep learning and projects come from the STC page; Python, webinars and revision reflect what the club shares and runs; **Computer vision and NLP are drafts: confirm the club covers them or swap the topics**. All descriptions are draft |
 | Events | `#events` | white | The next (up to three) upcoming event cards and a "See all events" link | Pulled from the Events data, which is **all sample content** for now |
@@ -134,7 +134,7 @@ Hero emblem: 15rem wide on phones, 19rem from 832 px; 1.5rem corner radius; a so
 
 | Section | Anchor | Background | Content | Status |
 |---|---|---|---|---|
-| Header | - | white to `soft` + glow | "Webinars and events, **past and upcoming**" | Draft |
+| Header | - | pale brand blue + glow | "Webinars and events, **past and upcoming**" | Draft |
 | Upcoming events | `#upcoming` | white | One card per upcoming event, soonest first | Sample content |
 | Past events | `#past` | `tint` | One card per past event, most recent first | Sample content |
 
@@ -144,7 +144,7 @@ Each card shows: the **event heading**, **About**, **Speaker**, **Date**, **Time
 
 | Section | Anchor | Background | Content | Status |
 |---|---|---|---|---|
-| Header | - | white to `soft` + glow | "Everything we share, **in one place**" | Draft |
+| Header | - | pale brand blue + glow | "Everything we share, **in one place**" | Draft |
 | Browse resources | `#documents` | white | A category filter (All, Study material, Revision material, Quiz, Roadmap, Cheat sheet, each with a count) above one grid of document cards | Two real documents so far |
 | Help band | - | white | "Stuck on something?" with an **Ask a doubt** button to the Contact page | Draft |
 

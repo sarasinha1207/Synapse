@@ -5,15 +5,15 @@ import { Container } from "./container";
 type Tone = "white" | "soft" | "tint" | "dark";
 
 const toneClass: Record<Tone, string> = {
-  white: "bg-white",
-  soft: "bg-soft", // pale grey
-  tint: "bg-brand-tint", // pale brand colour
-  dark: "bg-dark-section", // ink navy with a brand glow; SectionHead switches its text to light
+  white: "bg-section-white", // white shading to a faint brand tint
+  soft: "bg-section-soft", // pale grey gradient
+  tint: "bg-section-tint", // pale brand colour gradient
+  dark: "bg-dark-section", // ink navy shading to deep blue, with a brand glow; SectionHead switches its text to light
 };
 
 interface SectionProps extends ComponentProps<"section"> {
   /**
-   * Background of the band. Neighbouring sections should differ so the page reads as separate blocks:
+   * Background of the band (each tone is a gradient). Neighbouring sections should differ so the page reads as separate blocks:
    * "white" and "soft" (grey) for quiet content, "tint" (pale brand colour) to lift a section,
    * "dark" for one strong band per page (never last: the footer is dark too).
    */

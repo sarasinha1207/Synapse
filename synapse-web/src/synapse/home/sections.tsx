@@ -61,7 +61,7 @@ export function Hero() {
       />
       <Container className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div className="grid justify-items-start gap-5">
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
+          <Eyebrow onTint>{hero.eyebrow}</Eyebrow>
           <h1 className="font-display text-hero font-bold text-balance text-ink">
             {hero.before}
             <span className="text-brand">{hero.accent}</span>
@@ -81,7 +81,7 @@ export function Hero() {
               const Icon = highlightIcons[item.icon];
               return (
                 <li key={item.label} className="flex items-center gap-2.5 text-sm font-medium text-ink-2">
-                  <span className="grid size-8 place-items-center rounded-stc bg-brand-tint text-brand">
+                  <span className="grid size-8 place-items-center rounded-stc bg-white text-brand shadow-stc-sm ring-1 ring-brand-line">
                     <Icon aria-hidden className="size-4" />
                   </span>
                   {item.label}

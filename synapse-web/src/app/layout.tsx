@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Outfit, Space_Grotesk } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SynapseFooter, SynapseNav } from "@/synapse/chrome";
 import "./globals.css";
 
-// Outfit = the STC family font (body, card titles). Space Grotesk = display font for page titles and section
-// headings. Orbitron = the Synapse wordmark only.
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
-const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron", display: "swap" });
+// Inter = body text and UI. Plus Jakarta Sans = headings, card titles and the Synapse wordmark.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 const description =
   "Synapse is the AI, ML and deep learning club of the Student Technical Council, IIT Patna. Hands-on projects, shared revision material, quizzes and events.";
@@ -39,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-club="synapse"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${spaceGrotesk.variable} ${orbitron.variable}`}
+      className={`${inter.variable} ${jakarta.variable}`}
     >
       <body>
         {/* Reveal animations start hidden; without JavaScript, show everything. */}

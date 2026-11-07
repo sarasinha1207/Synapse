@@ -22,7 +22,7 @@ export function PageHeader({ eyebrow, before, accent, lead, children }: PageHead
   return (
     <section className="relative isolate overflow-hidden bg-hero pt-[clamp(2rem,4vw,3rem)] pb-[clamp(1.25rem,2.5vw,2rem)]">
       <Container className="grid justify-items-center gap-4 text-center">
-        <Eyebrow>{eyebrow}</Eyebrow>
+        <Eyebrow onTint>{eyebrow}</Eyebrow>
         <h1 className="font-display text-title font-bold text-balance text-ink">
           {before}
           <span className="text-brand">{accent}</span>
