@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Outfit } from "next/font/google";
+import { Orbitron, Outfit, Space_Grotesk } from "next/font/google";
 import { SynapseFooter, SynapseNav } from "@/synapse/chrome";
 import "./globals.css";
 
-// Outfit = the STC family font. Orbitron = the Synapse wordmark only.
+// Outfit = the STC family font (body, card titles). Space Grotesk = display font for page titles and section
+// headings. Orbitron = the Synapse wordmark only.
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
 const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron", display: "swap" });
 
 const description =
@@ -37,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-club="synapse"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${orbitron.variable}`}
+      className={`${outfit.variable} ${spaceGrotesk.variable} ${orbitron.variable}`}
     >
       <body>
         {/* Reveal animations start hidden; without JavaScript, show everything. */}

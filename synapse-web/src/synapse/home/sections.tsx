@@ -53,16 +53,16 @@ const factIcons: LucideIcon[] = [Landmark, Layers, Brain];
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-hero py-[clamp(3.5rem,7vw,6.5rem)]">
+    <section className="relative isolate overflow-hidden bg-hero py-[clamp(2.5rem,5vw,4rem)]">
       {/* A faint dot grid that fades out downwards, for depth behind the content. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(var(--brand-line)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
       />
-      <Container className="grid items-center gap-16 md:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        <div className="grid justify-items-start gap-6">
+      <Container className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+        <div className="grid justify-items-start gap-5">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 className="text-hero font-bold text-balance text-ink">
+          <h1 className="font-display text-hero font-bold text-balance text-ink">
             {hero.before}
             <span className="text-brand">{hero.accent}</span>
           </h1>
@@ -76,7 +76,7 @@ export function Hero() {
               {hero.secondary.label}
             </Button>
           </div>
-          <ul className="mt-2 flex w-full max-w-xl flex-wrap gap-x-7 gap-y-3 border-t border-line pt-6">
+          <ul className="flex w-full max-w-xl flex-wrap gap-x-7 gap-y-3 border-t border-line pt-5">
             {hero.highlights.map((item) => {
               const Icon = highlightIcons[item.icon];
               return (
@@ -99,10 +99,10 @@ export function Hero() {
 export function About() {
   return (
     <Section id="about" aria-labelledby="about-title">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <div className="grid justify-items-start gap-5">
+      <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <div className="grid justify-items-start gap-4">
           <Eyebrow>{about.eyebrow}</Eyebrow>
-          <h2 id="about-title" className="text-h2 font-bold text-balance text-ink">
+          <h2 id="about-title" className="font-display text-h2 font-semibold text-balance text-ink">
             {about.before}
             <span className="text-brand">{about.accent}</span>
           </h2>
@@ -116,12 +116,12 @@ export function About() {
         </div>
 
         <Card interactive={false} className="gap-0 overflow-hidden p-0">
-          <p className="stc-label border-b border-line bg-soft px-6 py-4 text-label font-semibold text-muted">
+          <p className="stc-label border-b border-line bg-soft px-6 py-3.5 text-label font-semibold text-muted">
             {about.factsTitle}
           </p>
           <dl className="divide-y divide-line">
             {about.facts.map((fact, i) => (
-              <div key={fact.label} className="px-6 py-5">
+              <div key={fact.label} className="px-6 py-4">
                 <InfoRow icon={factIcons[i % factIcons.length]} label={fact.label}>
                   {fact.value}
                 </InfoRow>
@@ -137,7 +137,7 @@ export function About() {
 export function FocusAreas() {
   const { items, ...head } = focus;
   return (
-    <Section id="focus" tone="soft" aria-labelledby="focus-title">
+    <Section id="focus" tone="tint" aria-labelledby="focus-title">
       <SectionHead centered headingId="focus-title" {...head} />
       {/* Eight items, four across on a wide screen = two even rows. */}
       <CardGrid columns={4}>
@@ -150,7 +150,7 @@ export function FocusAreas() {
                   <CardIcon>
                     <Icon aria-hidden className="size-6" strokeWidth={1.75} />
                   </CardIcon>
-                  <h3 className="text-xl leading-tight font-bold text-ink">{item.title}</h3>
+                  <h3 className="text-h3 font-semibold text-ink">{item.title}</h3>
                   <p className="text-[0.9375rem] text-muted">{item.description}</p>
                 </Card>
               </Reveal>
@@ -170,7 +170,7 @@ export function Events() {
     <Section id="events" aria-labelledby="events-title">
       <SectionHead headingId="events-title" {...head} />
       {next.length > 0 ? <EventGrid items={next} status="Upcoming" /> : <EmptyNote>{empty}</EmptyNote>}
-      <p className="mt-8 text-center">
+      <p className="mt-6 text-center">
         <AppLink href={allLink.href} className="inline-flex items-center gap-1.5 font-medium text-brand underline-offset-4 hover:underline">
           {allLink.label}
           <ArrowRight aria-hidden className="size-4" />
@@ -180,11 +180,11 @@ export function Events() {
   );
 }
 
-/** The people who run the club: one card each, leads highlighted. Sits just before "Where we belong" (grey, so the sections keep alternating). */
+/** The people who run the club: one card each, leads highlighted. The one dark band on the home page. */
 export function Team() {
   const { members, ...head } = team;
   return (
-    <Section id="team" tone="soft" aria-labelledby="team-title">
+    <Section id="team" tone="dark" aria-labelledby="team-title">
       <SectionHead headingId="team-title" {...head} />
       <CardGrid>
         {members.map((member, i) => (
@@ -203,7 +203,7 @@ export function Team() {
 export function Belonging() {
   const { cards, ...head } = belonging;
   return (
-    <Section id="belonging" aria-labelledby="belonging-title">
+    <Section id="belonging" tone="soft" aria-labelledby="belonging-title">
       <SectionHead headingId="belonging-title" {...head} />
       <CardGrid>
         {cards.map((card, i) => {
@@ -213,12 +213,12 @@ export function Belonging() {
               <Reveal delay={i * 0.1} className="h-full">
                 <Card
                   interactive={false}
-                  className={cn("h-full gap-4 p-7", card.highlight && "border-brand-line bg-brand-tint")}
+                  className={cn("h-full gap-3 p-6", card.highlight && "border-brand-line bg-brand-tint")}
                 >
                   <CardIcon className={card.highlight ? "bg-white" : undefined}>
                     <Icon aria-hidden className="size-6" strokeWidth={1.75} />
                   </CardIcon>
-                  <h3 className="text-xl leading-tight font-bold text-ink">{card.title}</h3>
+                  <h3 className="text-h3 font-semibold text-ink">{card.title}</h3>
                   <p className="text-[0.9375rem] text-ink-2">{card.text}</p>
                 </Card>
               </Reveal>

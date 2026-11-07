@@ -35,7 +35,7 @@ export function PersonCard({ name, position, highlight = false }: PersonCardProp
         {initials(name)}
       </span>
       <div className="min-w-0">
-        <h3 className="text-lg leading-snug font-bold text-ink">{name}</h3>
+        <h3 className="text-h4 font-semibold text-ink">{name}</h3>
         <p
           className={cn(
             "stc-label mt-1.5 inline-block rounded-full px-3 py-1 text-label font-semibold",

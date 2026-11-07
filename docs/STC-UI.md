@@ -48,15 +48,20 @@ tokens.css  ->  <club>/theme.css  ->  <event>/skin.css
 
 | | |
 |---|---|
-| Family | **Outfit** (Google Fonts), weights 400, 500, 600, 700. Same family as the STC site |
+| Body family | **Outfit** (Google Fonts), weights 400, 500, 600, 700. Same family as the STC site |
+| Display family | **Space Grotesk** (Google Fonts), weights 600 and 700: page titles and section headings (h1, h2) only, so headings read differently from body text. Token `--stc-font-display`, utility `font-display` |
 | Fallback stack | `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` |
 | Mono (event skins only) | `ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace` |
 
-| Role | Size | Weight | Line height | Tracking | Colour |
-|---|---|---|---|---|---|
-| Hero heading (h1) | `clamp(2.5rem, 1.4rem + 4.2vw, 4rem)` (40 to 64 px) | 700 | 1.04 | -0.02em | ink |
-| Section heading (h2) | `clamp(1.875rem, 1.2rem + 2.4vw, 3rem)` (30 to 48 px) | 700 | 1.1 | -0.01em | ink |
-| Card / sub heading (h3) | 1.25rem (20 px) | 700 | 1.25 | normal | ink |
+Each heading level is clearly larger than the next, so the hierarchy is visible at a glance:
+
+| Role | Font | Size | Weight | Line height | Tracking | Colour |
+|---|---|---|---|---|---|---|
+| Hero heading (h1, home) `text-hero` | Space Grotesk | `clamp(2.75rem, 1.5rem + 5vw, 4.75rem)` (44 to 76 px) | 700 | 1 | -0.035em | ink |
+| Page title (h1, inner pages) `text-title` | Space Grotesk | `clamp(2.25rem, 1.5rem + 3.4vw, 3.5rem)` (36 to 56 px) | 700 | 1.05 | -0.03em | ink |
+| Section heading (h2) `text-h2` | Space Grotesk | `clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem)` (28 to 40 px) | 600 | 1.12 | -0.02em | ink |
+| Card title (h3) `text-h3` | Outfit | 1.375rem (22 px) | 600 | 1.25 | -0.005em | ink |
+| Small card title / footer column (h4) `text-h4` | Outfit | 1.0625rem (17 px) | 600 | 1.3 | normal | ink |
 | Lead paragraph | 1.125rem (18 px) | 400 | 1.6 | normal | ink-2 |
 | Body | 1rem (16 px) | 400 | 1.6 | normal | ink-2 |
 | Small / UI text | 0.875rem (14 px) | 500 | 1.25 | normal | ink-2 or muted |
@@ -70,7 +75,7 @@ Headings use `text-wrap: balance` so they never end on a single orphan word. The
 
 | Token | Value (hex / Tailwind) | Use |
 |---|---|---|
-| `soft` | `#f9fafb` / gray-50 | Alternate section background, hover backgrounds |
+| `soft` | `#f9fafb` / gray-50 | Section background (pale grey), hover backgrounds |
 | `ink` | `#101828` / gray-900 | Headings, footer background |
 | `ink-2` | `#364153` / gray-700 | Body copy |
 | `muted` | `#4a5565` / gray-600 | Secondary copy, captions |
@@ -128,7 +133,7 @@ Everything else is derived from `--brand` with CSS `color-mix()` in the `oklch` 
 | Shadow small | `0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1)` |
 | Shadow medium | `0 14px 32px -14px rgb(15 23 42 / .22)` (hover, mobile menu) |
 | Container | max width 72rem (1152 px), side gutter `clamp(1rem, 4vw, 2rem)` |
-| Section padding | `clamp(3.5rem, 8vw, 5rem)` top and bottom |
+| Section padding | `clamp(2.25rem, 4.5vw, 3.5rem)` top and bottom (36 to 56 px), so two sections are 72 to 112 px apart. Card grid gap 20 px; section heading block 32 px above the cards |
 | Nav height | 4rem (64 px) |
 | Breakpoint | **52rem (832 px)**: nav collapses, hero and split sections stack. Footer goes to 2 columns at 32rem and 4 columns at 64rem |
 | Motion | 150 to 200 ms colour/transform transitions; scroll-reveal 500 ms ease-out |
@@ -194,7 +199,14 @@ Content fades in and rises 16 px (500 ms, ease-out, once) when scrolled into vie
 One link component for the whole site. Routes inside the site (`/resources`) use the framework's client-side link, so pages change without a full reload; everything else (`https://...`, `mailto:`) is a plain anchor. Off-site links can open in a new tab, and then get `rel="noopener noreferrer"` plus a screen-reader note "(opens in a new tab)". Buttons, the nav and the footer all use it, so nobody writes a raw `<a href="/...">` to an internal page.
 
 ### 4.13 Section (`section.tsx`)
-The standard page section: top and bottom padding from 3.3, content inside the container, optional `soft` background. Sections alternate white and `soft` down a page, and each one names its heading with `aria-labelledby`.
+The standard page section: top and bottom padding from 3.3, content inside the container, and a background `tone`. Neighbouring sections always differ, and each section names its heading with `aria-labelledby`.
+
+| Tone | Background | Use |
+|---|---|---|
+| `white` | white | Quiet content |
+| `soft` | pale grey | Quiet content, alternating with white |
+| `tint` | `--brand-tint` (pale brand colour) | To lift a section, for example the focus areas |
+| `dark` | `ink` with a soft `--brand` glow in the top-right corner | One strong band per page (for example the team). Never the last section, because the footer is dark too. The section heading switches to white text, `on-dark-muted` description and `--brand-on-dark` accent words; cards stay white |
 
 ### 4.14 Page header (`page-header.tsx`)
 The opening band of every **inner** page (Resources, Contact...): centred eyebrow pill, two-tone h1 at section-heading size (30 to 48 px), one lead paragraph, on the same white-to-`soft` gradient with the faint brand glow as the home hero. The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
@@ -235,20 +247,20 @@ A team member in a static card (no hover lift): a 56 px round avatar showing the
 A club site has **four pages**: Home, Events, Resources and Contact Us. The nav and footer belong to the page shell (the layout), not to each page.
 
 ### 5.1 Club home page
-Sections alternate white and `soft` backgrounds:
+Section backgrounds change from one block to the next (white, `tint`, `dark`, `soft`; see the Section component for the tones):
 
 1. **Hero** (white to `soft` gradient, a faint dot grid and a soft `--brand-tint-2` glow), **left-aligned in two columns**: on the left an eyebrow, two-tone h1, lead paragraph, primary + secondary button, and a divider with three icon highlights; on the right the club's artwork in two faint rings with two small floating tags. On phones the artwork stacks beneath the text
 2. **About** (white), **left-aligned in two columns**: eyebrow, two-tone h2, a larger lead paragraph and a supporting paragraph; beside them an "At a glance" card whose rows (council, wing, focus) each have an icon and divider lines
-3. **Key focus areas** (`soft`): centred heading and eight icon cards in fixed columns (1, then 2 across, then 4 across = two even rows) so no card is left alone on a row
+3. **Key focus areas** (`tint`): centred heading and eight icon cards in fixed columns (1, then 2 across, then 4 across = two even rows) so no card is left alone on a row
 4. **Events** (white): heading and the next few **upcoming** event cards, with a "See all events" link (or a short note when none are upcoming)
-5. **Team** (`soft`): a heading ("Meet the team") and one person card per member, three across on a wide screen, centred. Leads (any position other than "Member") get a filled avatar
-6. **Where we belong** (white): a heading ("Synapse is part of TATVA") and three short cards side by side: the **purpose of the council**, the **purpose of the wing**, and **how the club completes that vision** (highlighted with the brand tint). Keep it to purpose only: no lists of wings, sub-clubs or statistics
+5. **Team** (`dark`): a heading ("Meet the team") and one person card per member, three across on a wide screen, centred. Leads (any position other than "Member") get a filled avatar
+6. **Where we belong** (`soft`): a heading ("Synapse is part of TATVA") and three short cards side by side: the **purpose of the council**, the **purpose of the wing**, and **how the club completes that vision** (highlighted with the brand tint). Keep it to purpose only: no lists of wings, sub-clubs or statistics
 
 Anchors: `#about`, `#focus`, `#events`, `#team`, `#belonging`.
 
 ### 5.2 Events and Resources pages ("list" pages)
-Page header, then the lists, then (on Resources) a closing CTA band that points to Contact. The page header has little bottom padding and the first section little top padding (about 40 px between them in total), so the content starts close under the heading.
-- **Events:** two sections, **Upcoming events** (white) and **Past events** (`soft`), each a grid of event cards. Upcoming is sorted soonest first and past most recent first; an event moves from one to the other by itself (3 hours after it starts), so the page is rebuilt at least hourly. Each section has a friendly empty message.
+Page header, then the lists, then (on Resources) a closing CTA band that points to Contact. The page header has little bottom padding and the first section little top padding (about 50 px between them in total), so the content starts close under the heading. Tones: Events = white then `tint`; Resources = `soft` then a white section holding the CTA band; Contact = `soft`.
+- **Events:** two sections, **Upcoming events** (white) and **Past events** (`tint`), each a grid of event cards. Upcoming is sorted soonest first and past most recent first; an event moves from one to the other by itself (3 hours after it starts), so the page is rebuilt at least hourly. Each section has a friendly empty message.
 - **Resources:** a single **Browse resources** section with the category filter above one grid of resource cards. Categories are a fixed list (Study material, Revision material, Quiz, Roadmap, Cheat sheet) plus "All". Documents are PDFs kept in the site's `public/resources` folder.
 - Cards sit in the **centred card grid** (4.17): equal-width cards, three across on a wide screen, and a short last row or a single card stays in the middle of the page.
 - Everything is filled from typed data files; adding an item means adding one entry.
@@ -342,7 +354,7 @@ src/
 ### 8.3 CSS variable reference
 Runtime tokens (what themes and skins may set or read):
 
-`--brand` · `--on-brand` · `--brand-hover` · `--brand-deep` · `--brand-end` · `--brand-tint` · `--brand-tint-2` · `--brand-line` · `--font-label` · `--label-case` · `--label-tracking` · `--stc-font-sans` · `--stc-font-mono` · `--nav-h` · `--gutter` · `--section-y`
+`--brand` · `--on-brand` · `--brand-hover` · `--brand-deep` · `--brand-end` · `--brand-tint` · `--brand-tint-2` · `--brand-line` · `--font-label` · `--label-case` · `--label-tracking` · `--stc-font-sans` · `--stc-font-display` · `--stc-font-mono` · `--nav-h` · `--gutter` · `--section-y`
 
 Tailwind theme tokens (utilities such as `bg-brand-tint`, `text-ink`, `rounded-stc`, `shadow-stc-sm`, `max-w-stc`, `text-hero`): `--color-soft`, `--color-ink`, `--color-ink-2`, `--color-muted`, `--color-line`, `--color-on-dark-muted`, `--color-field`, `--color-danger`, `--color-danger-tint`, `--color-success`, `--color-success-tint`, `--radius-stc`, `--radius-stc-lg`, `--shadow-stc-sm`, `--shadow-stc-md`, `--container-stc`, `--breakpoint-md`, `--text-hero`, `--text-h2`, `--text-lead`, `--text-label`.
 
@@ -390,6 +402,7 @@ Tailwind theme tokens (utilities such as `bg-brand-tint`, `text-ink`, `rounded-s
 | Version | Date | Notes |
 |---|---|---|
 | 0.1 | 2026-11-05 | First draft: tokens, 11 components, club-home pattern, event-skin rules, accessibility baseline. Reference implementation built for Synapse |
+| 0.8 | 2026-11-08 | (branch `Improvement`) Display font Space Grotesk for h1 and h2; new heading scale (hero, title, h2, h3, h4) with larger steps; Section `tone` prop (white, soft, tint, dark) and the `--brand-on-dark` token; section padding, card padding and grid gaps reduced |
 | 0.7 | 2026-11-07 | Added the person card (4.18) and a Team section on the home page, between Events and Where we belong; section backgrounds re-alternated |
 | 0.6 | 2026-11-05 | Home hero and About redesigned: left-aligned two-column layouts instead of centred stacks. Hero gains a dot-grid backdrop, a framed emblem with floating tags and three icon highlights; About gains a lead paragraph and an "At a glance" card |
 | 0.5 | 2026-11-05 | Everything centred: section headings, page headers, the home hero and About, the filter row, and all card grids via the new card grid component (4.17); resource cards narrower (about 350 px) with 20 px padding |

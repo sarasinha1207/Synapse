@@ -20,10 +20,10 @@ interface PageHeaderProps {
  */
 export function PageHeader({ eyebrow, before, accent, lead, children }: PageHeaderProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-hero pt-[clamp(2.5rem,6vw,4rem)] pb-[clamp(1.5rem,4vw,2.5rem)]">
-      <Container className="grid justify-items-center gap-5 text-center">
+    <section className="relative isolate overflow-hidden bg-hero pt-[clamp(2rem,4vw,3rem)] pb-[clamp(1.25rem,2.5vw,2rem)]">
+      <Container className="grid justify-items-center gap-4 text-center">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="text-h2 font-bold text-balance text-ink">
+        <h1 className="font-display text-title font-bold text-balance text-ink">
           {before}
           <span className="text-brand">{accent}</span>
         </h1>

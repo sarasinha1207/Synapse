@@ -31,18 +31,24 @@ export function SectionHead({
   return (
     <div
       className={cn(
-        "mb-10 flex flex-wrap items-end gap-x-8 gap-y-5",
+        "mb-8 flex flex-wrap items-end gap-x-8 gap-y-4",
         centered ? "justify-center text-center" : "justify-between",
         className,
       )}
     >
-      <div className={cn("grid gap-4", centered ? "justify-items-center" : "justify-items-start")}>
+      <div className={cn("grid gap-3", centered ? "justify-items-center" : "justify-items-start")}>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 id={headingId} className="text-h2 font-bold text-balance text-ink">
+        {/* On a "dark" Section (see section.tsx) the text switches to light colours. */}
+        <h2
+          id={headingId}
+          className="font-display text-h2 font-semibold text-balance text-ink group-data-[tone=dark]/section:text-white"
+        >
           {before}
-          <span className="text-brand">{accent}</span>
+          <span className="text-brand group-data-[tone=dark]/section:text-brand-on-dark">{accent}</span>
         </h2>
-        {description ? <p className="max-w-160 text-muted">{description}</p> : null}
+        {description ? (
+          <p className="max-w-160 text-muted group-data-[tone=dark]/section:text-on-dark-muted">{description}</p>
+        ) : null}
       </div>
       {action && !centered ? <div className="flex-none">{action}</div> : null}
     </div>

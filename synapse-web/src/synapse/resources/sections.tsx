@@ -8,7 +8,7 @@ import { ResourceBrowser } from "./browser";
 export function ResourcesList() {
   return (
     // The first section sits close under the page header (smaller top padding).
-    <Section id="documents" aria-labelledby="documents-title" className="pt-8 md:pt-10">
+    <Section id="documents" tone="soft" aria-labelledby="documents-title" className="pt-6 md:pt-8">
       <SectionHead headingId="documents-title" {...resourcesList} />
       <ResourceBrowser items={resourceItems} />
     </Section>
@@ -17,7 +17,7 @@ export function ResourcesList() {
 
 export function HelpSection() {
   return (
-    <Section tone="soft">
+    <Section>
       <CtaBand title={resourcesHelp.title} description={resourcesHelp.description}>
         <Button href={resourcesHelp.action.href} variant="light">
           {resourcesHelp.action.label}

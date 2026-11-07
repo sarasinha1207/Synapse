@@ -19,7 +19,7 @@ export function CardGrid({ columns = 3, className, children }: CardGridProps) {
   return (
     <ul
       className={cn(
-        "flex flex-wrap justify-center gap-6",
+        "flex flex-wrap justify-center gap-5",
         "[&>li]:w-full sm:[&>li]:w-[calc(50%-0.75rem)]",
         columns === 4 ? "lg:[&>li]:w-[calc(25%-1.125rem)]" : "lg:[&>li]:w-[calc(33.333%-1rem)]",
         className,

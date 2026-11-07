@@ -49,7 +49,7 @@ export function ResourceCard({
               Sample
             </span>
           ) : null}
-          <h3 className="text-lg leading-snug font-bold text-ink">{title}</h3>
+          <h3 className="text-h4 font-semibold text-ink">{title}</h3>
         </div>
       </div>
 

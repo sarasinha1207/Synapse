@@ -9,18 +9,18 @@ import { DoubtForm } from "./doubt-form";
 /** The doubt form on the left, other ways to reach the club on the right (stacked on phones). */
 export function ContactSection() {
   return (
-    <Section id="doubts" aria-labelledby="doubt-form-title">
+    <Section id="doubts" tone="soft" aria-labelledby="doubt-form-title" className="pt-6 md:pt-8">
       {/* The form block as a whole sits in the middle of the page; the form's own text stays left-aligned, as forms should. */}
-      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1.4fr_1fr] md:items-start">
-        <Card interactive={false} className="gap-6 p-6 md:p-8">
-          <h2 id="doubt-form-title" className="text-2xl font-bold text-ink">
+      <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1.4fr_1fr] md:items-start">
+        <Card interactive={false} className="gap-5 p-6 md:p-7">
+          <h2 id="doubt-form-title" className="text-h3 font-semibold text-ink">
             {doubtForm.title}
           </h2>
           <DoubtForm />
         </Card>
 
-        <Card interactive={false} className="gap-5">
-          <h2 className="text-xl font-bold text-ink">{contactAside.title}</h2>
+        <Card interactive={false} className="gap-4 p-6">
+          <h2 className="text-h3 font-semibold text-ink">{contactAside.title}</h2>
           <ul className="grid gap-4 text-[0.9375rem]">
             {reach.emails.map(({ label, email }) => (
               <li key={email} className="flex gap-3">

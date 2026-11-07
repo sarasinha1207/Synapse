@@ -19,7 +19,7 @@ Synapse is **layer 2** in the STC UI model: it supplies a colour, a logo and its
 |---|---|---|
 | Colour | `--brand` = Synapse blue (section 3) | All neutrals, derived tints, contrast rules |
 | Identity | Emblem, gradient wordmark, tagline (section 2) | STC badge, nav and footer structure |
-| Content | All page copy (section 6) | Fonts (Outfit), type scale, spacing, radius, shadows |
+| Content | All page copy (section 6) | Fonts (Outfit body, Space Grotesk headings), type scale, spacing, radius, shadows |
 | Layout | Which sections appear, and their order (section 5) | Every component and its behaviour |
 
 If something is not listed in the left column, do not customise it for Synapse; change it in STC UI instead so every club benefits.
@@ -123,9 +123,9 @@ Synapse has **four pages**. The nav (Home, Events, Resources, and a **Contact Us
 |---|---|---|---|---|
 | Hero | - | white to `soft` + dot grid + glow | Left: eyebrow "AI · ML · Deep Learning Club", h1, lead, buttons "Explore resources" and "Ask a doubt", three highlights (Hands-on projects, Shared revision material, Webinars & quizzes). Right: the emblem card in two rings with tags "TATVA wing" and "STC · IIT Patna" | Headline is draft |
 | About | `#about` | white | Left: a lead paragraph and a supporting paragraph. Right: an "At a glance" card (Council, Wing, Focus, each with an icon) | Facts and first paragraph from the STC site; second paragraph is draft |
-| Key focus areas | `#focus` | `soft` | Eight cards: AI & machine learning, Deep learning, Python & libraries, Computer vision, Natural language processing, Projects & research, Webinars & talks, Revision & practice | AI & ML, deep learning and projects come from the STC page; Python, webinars and revision reflect what the club shares and runs; **Computer vision and NLP are drafts: confirm the club covers them or swap the topics**. All descriptions are draft |
+| Key focus areas | `#focus` | `tint` | Eight cards: AI & machine learning, Deep learning, Python & libraries, Computer vision, Natural language processing, Projects & research, Webinars & talks, Revision & practice | AI & ML, deep learning and projects come from the STC page; Python, webinars and revision reflect what the club shares and runs; **Computer vision and NLP are drafts: confirm the club covers them or swap the topics**. All descriptions are draft |
 | Events | `#events` | white | The next (up to three) upcoming event cards and a "See all events" link | Pulled from the Events data, which is **all sample content** for now |
-| Team | `#team` | `soft` | "Meet the team": six people as person cards with initials avatars: Md Huzaifa Ansari (Coordinator), Sharma Parvinkumar Madanlal (Sub Coordinator), Piyush Raj, Sara Sinha, Atishay Jain, Dhrubajyoti Chakraborty (Members) | Names and positions as provided by the club; no photos yet |
+| Team | `#team` | `dark` | "Meet the team": six people as person cards with initials avatars: Md Huzaifa Ansari (Coordinator), Sharma Parvinkumar Madanlal (Sub Coordinator), Piyush Raj, Sara Sinha, Atishay Jain, Dhrubajyoti Chakraborty (Members) | Names and positions as provided by the club; no photos yet |
 | Where we belong | `#belonging` | white | "Synapse is part of **TATVA**" with three cards: **Purpose of STC** (one central, well-structured platform for students' academic and professional aspirations), **Purpose of TATVA** (technical expertise and a research mindset, bridging academic learning and real-world technology) and **How Synapse completes the vision** (AI/ML is where TATVA's aim happens in practice: learning, projects, revision) | Purposes paraphrased from the STC site; the third card is draft |
 
 Hero emblem: 15rem wide on phones, 19rem from 832 px; 1.5rem corner radius; a soft `--brand` glow; drifts up and down 8 px on a 6 s loop (disabled for reduced motion).
@@ -136,7 +136,7 @@ Hero emblem: 15rem wide on phones, 19rem from 832 px; 1.5rem corner radius; a so
 |---|---|---|---|---|
 | Header | - | white to `soft` + glow | "Webinars and events, **past and upcoming**" | Draft |
 | Upcoming events | `#upcoming` | white | One card per upcoming event, soonest first | Sample content |
-| Past events | `#past` | `soft` | One card per past event, most recent first | Sample content |
+| Past events | `#past` | `tint` | One card per past event, most recent first | Sample content |
 
 Each card shows: the **event heading**, **About**, **Speaker**, **Date**, **Time** (India time, "6:00 PM IST") and **Platform**, each row with its own icon. You only enter the start date and time once (`startsAt`); the card works out Date and Time, and whether the event is upcoming or past.
 
@@ -146,7 +146,7 @@ Each card shows: the **event heading**, **About**, **Speaker**, **Date**, **Time
 |---|---|---|---|---|
 | Header | - | white to `soft` + glow | "Everything we share, **in one place**" | Draft |
 | Browse resources | `#documents` | white | A category filter (All, Study material, Revision material, Quiz, Roadmap, Cheat sheet, each with a count) above one grid of document cards | Two real documents so far |
-| Help band | - | `soft` | "Stuck on something?" with an **Ask a doubt** button to the Contact page | Draft |
+| Help band | - | white | "Stuck on something?" with an **Ask a doubt** button to the Contact page | Draft |
 
 Each document card shows: the **heading**, then three icon-only rows (the **full document name**, for example `Roadmap.pdf`; the **category**; the **date it was provided**), and two buttons: **View** (a Google Drive link that opens in a new tab) and **Download** (the PDF from the site's own folder). A quiz can also have a **Leaderboard** button.
 
