@@ -8,7 +8,6 @@ import type { NavLink } from "@/stc-ui/site-nav";
 export const club = {
   name: "Synapse",
   tagline: "The AI/ML Club",
-  homeLabel: "Synapse, the AI/ML Club: home",
 } as const;
 
 /** Four pages: Home, Events, Resources, Contact Us (Contact Us is the button at the right of the nav). */
@@ -26,6 +25,16 @@ export const reach = {
     { label: "TATVA", email: "tatva@iitp.ac.in" },
     { label: "STC", email: "stc_iitp@iitp.ac.in" },
   ],
+};
+
+/** The 404 page (app/not-found.tsx), shown for any address that does not exist. */
+export const notFoundPage = {
+  eyebrow: "Error 404",
+  before: "We couldn't find ",
+  accent: "that page",
+  lead: "The link may be old or mistyped. Try the home page, or browse the shared resources.",
+  primary: { label: "Go to the home page", href: "/" },
+  secondary: { label: "Browse resources", href: "/resources" },
 };
 
 export const footer = {

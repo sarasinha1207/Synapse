@@ -8,7 +8,8 @@ const toneClass: Record<Tone, string> = {
   white: "bg-section-white", // white shading to a faint brand tint
   soft: "bg-section-soft", // pale grey gradient
   tint: "bg-section-tint", // pale brand colour gradient
-  dark: "bg-dark-section", // ink navy shading to deep blue, with a brand glow; SectionHead switches its text to light
+  // ink navy shading to deep blue, with a brand glow; SectionHead switches its text to light. Stronger drifting glow.
+  dark: "bg-dark-section [--drift-a:color-mix(in_oklch,var(--brand)_45%,transparent)] [--drift-b:color-mix(in_oklch,var(--brand)_30%,transparent)]",
 };
 
 interface SectionProps extends ComponentProps<"section"> {
@@ -20,10 +21,10 @@ interface SectionProps extends ComponentProps<"section"> {
   tone?: Tone;
 }
 
-/** A page section: standard vertical padding, a background tone, content inside the container. */
+/** A page section: standard vertical padding, a background tone with a slowly drifting glow, content inside the container. */
 export function Section({ tone = "white", className, children, ...props }: SectionProps) {
   return (
-    <section data-tone={tone} className={cn("group/section py-(--section-y)", toneClass[tone], className)} {...props}>
+    <section data-tone={tone} className={cn("group/section glow-drift py-(--section-y)", toneClass[tone], className)} {...props}>
       <Container>{children}</Container>
     </section>
   );

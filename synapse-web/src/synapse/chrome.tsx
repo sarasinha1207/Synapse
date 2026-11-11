@@ -1,7 +1,7 @@
 import { BrandGroup } from "@/stc-ui/brand";
 import { SiteFooter } from "@/stc-ui/site-footer";
 import { SiteNav } from "@/stc-ui/site-nav";
-import { club, contactCta, footer, navLinks } from "./content/site";
+import { contactCta, footer, navLinks } from "./content/site";
 import { SynapseLockup } from "./lockup";
 
 /** Shown on every page (rendered once, in app/layout.tsx). */
@@ -10,7 +10,7 @@ export function SynapseNav() {
     <SiteNav
       brand={
         <BrandGroup>
-          <SynapseLockup href="/" label={club.homeLabel} />
+          <SynapseLockup href="/" />
         </BrandGroup>
       }
       links={navLinks}
@@ -24,7 +24,7 @@ export function SynapseFooter() {
     <SiteFooter
       brand={
         <BrandGroup onDark>
-          <SynapseLockup href="/" label={club.homeLabel} onDark />
+          <SynapseLockup href="/" onDark />
         </BrandGroup>
       }
       blurb={footer.blurb}

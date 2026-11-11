@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { AppLink } from "./app-link";
 import { Button } from "./button";
@@ -31,11 +31,15 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      // The focused link is about to disappear; put focus back where the visitor opened the menu.
+      toggleRef.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -48,6 +52,19 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
     <header className="sticky top-0 z-50 h-(--nav-h) bg-white/90 shadow-stc-sm backdrop-blur-[10px]">
       <Container className="flex h-full items-center gap-4">
         {brand}
+
+        {/* Before the <nav> in page order, so Tab moves from this button straight into the open menu. */}
+        <button
+          ref={toggleRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((value) => !value)}
+          className="inline-grid size-10 cursor-pointer place-items-center rounded-stc border border-line bg-white text-ink md:hidden"
+        >
+          {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
+        </button>
 
         <nav
           id={menuId}
@@ -66,7 +83,7 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
               href={link.href}
               onClick={close}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
-              className="block rounded-stc px-3.5 py-2 text-sm font-medium text-ink-2 hover:bg-soft aria-[current=page]:bg-brand-tint aria-[current=page]:text-brand"
+              className="block rounded-stc px-3.5 py-2 text-sm font-medium text-ink-2 hover:bg-soft aria-[current=page]:bg-brand-tint aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {link.label}
             </AppLink>
@@ -85,17 +102,6 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
             {cta.label}
           </Button>
         ) : null}
-
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-          className="inline-grid size-10 cursor-pointer place-items-center rounded-stc border border-line bg-white text-ink md:hidden"
-        >
-          {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
-        </button>
       </Container>
     </header>
   );

@@ -24,10 +24,11 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     <motion.div
       data-reveal
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      // Short and subtle: after a jump to a section, cards must not look faded or unloaded for long.
+      initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.25, delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>

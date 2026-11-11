@@ -29,7 +29,7 @@ export function PersonCard({ name, position, highlight = false }: PersonCardProp
         aria-hidden
         className={cn(
           "grid size-14 flex-none place-items-center rounded-full text-lg font-bold",
-          highlight ? "bg-brand text-on-brand" : "bg-brand-tint text-brand",
+          highlight ? "bg-brand text-on-brand ring-2 ring-accent ring-offset-2" : "bg-brand-tint text-brand",
         )}
       >
         {initials(name)}

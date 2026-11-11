@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import { SynapseFooter, SynapseNav } from "@/synapse/chrome";
 import "./globals.css";
 
-// Inter = body text and UI. Plus Jakarta Sans = headings, card titles and the Synapse wordmark.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+// DM Sans = body text, UI and the Synapse wordmark. Fraunces (a soft serif) = every heading; its optical-size
+// axis gives big headings sharper, higher-contrast letterforms and small ones sturdier shapes.
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--font-fraunces", display: "swap" });
 
 const description =
   "Synapse is the AI, ML and deep learning club of the Student Technical Council, IIT Patna. Hands-on projects, shared revision material, quizzes and events.";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0268d0", // = --brand in src/synapse/theme.css
+  themeColor: "#2740c8", // = --brand in src/synapse/theme.css
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-club="synapse"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jakarta.variable}`}
+      className={`${dmSans.variable} ${fraunces.variable}`}
     >
       <body>
         {/* Reveal animations start hidden; without JavaScript, show everything. */}

@@ -30,6 +30,7 @@ import { about, belonging, eventsPreview, focus, hero, team, type BelongingIcon,
 import { events } from "../content/events";
 import { EmptyNote, EventGrid, splitEvents } from "../events/sections";
 import { HeroEmblem } from "./hero-emblem";
+import { NeuralField } from "./neural-field";
 
 const focusIcons: Record<FocusIcon, LucideIcon> = {
   cpu: Cpu,
@@ -53,22 +54,19 @@ const factIcons: LucideIcon[] = [Landmark, Layers, Brain];
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-hero py-[clamp(2.5rem,5vw,4rem)]">
-      {/* A faint dot grid that fades out downwards, for depth behind the content. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:radial-gradient(var(--brand-line)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
-      />
+    <section className="bg-hero glow-drift py-[clamp(4rem,9vw,7rem)]">
+      {/* The animated network sits mostly behind the emblem: faded out under the text (left on desktop, top on phones). */}
+      <NeuralField className="pointer-events-none absolute inset-0 -z-1 size-full [mask-image:linear-gradient(to_bottom,transparent_25%,black_70%)] md:[mask-image:linear-gradient(to_right,transparent_20%,black_65%)]" />
       <Container className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div className="grid justify-items-start gap-5">
           <Eyebrow onTint>{hero.eyebrow}</Eyebrow>
-          <h1 className="font-display text-hero font-bold text-balance text-ink">
+          <h1 className="font-display text-hero font-semibold text-balance text-ink">
             {hero.before}
             <span className="text-brand">{hero.accent}</span>
           </h1>
           <p className="max-w-xl text-lead text-ink-2">{hero.lead}</p>
           <div className="flex flex-wrap gap-3">
-            <Button href={hero.primary.href}>
+            <Button href={hero.primary.href} size="lg">
               {hero.primary.label}
               <ArrowRight aria-hidden className="size-4" />
             </Button>
@@ -121,11 +119,9 @@ export function About() {
           </p>
           <dl className="divide-y divide-line">
             {about.facts.map((fact, i) => (
-              <div key={fact.label} className="px-6 py-4">
-                <InfoRow icon={factIcons[i % factIcons.length]} label={fact.label}>
-                  {fact.value}
-                </InfoRow>
-              </div>
+              <InfoRow key={fact.label} icon={factIcons[i % factIcons.length]} label={fact.label} className="px-6 py-4">
+                {fact.value}
+              </InfoRow>
             ))}
           </dl>
         </Card>

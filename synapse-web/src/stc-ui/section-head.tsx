@@ -31,7 +31,7 @@ export function SectionHead({
   return (
     <div
       className={cn(
-        "mb-8 flex flex-wrap items-end gap-x-8 gap-y-4",
+        "mb-10 flex flex-wrap items-end gap-x-8 gap-y-4 md:mb-12",
         centered ? "justify-center text-center" : "justify-between",
         className,
       )}

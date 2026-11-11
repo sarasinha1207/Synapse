@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * boundary of a form control. Errors switch the border to --color-danger via aria-invalid.
  */
 export const controlClass =
-  "w-full rounded-stc border border-field bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted " +
+  "w-full rounded-stc border border-field bg-white px-4 py-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink-2 " +
   "focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand " +
   "aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:bg-soft";
 

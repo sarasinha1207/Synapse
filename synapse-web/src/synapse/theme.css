@@ -9,19 +9,18 @@
    order alone.
    ===================================================================== */
 [data-club="synapse"] {
-  /* Accent: a deeper shade of the Synapse logo blue (#118CE5, hue ~248).
-     The logo blue itself is only 3.56:1 on white, too light for button
-     text, so --brand is a darker blue of the same family.
-     Checked: white on --brand 5.4:1, --brand on its 8% tint 4.8:1,
-     fully inside the sRGB gamut. Keep lightness <= ~0.56 so white
-     button text stays >= 4.5:1. */
-  --brand: oklch(0.53 0.18 256); /* ~ #0268d0 */
+  /* Primary: ultramarine, sitting between the two colours of the Synapse logo
+     (blue #118CE5 and violet #9142F6). The logo blue itself is only 3.56:1 on
+     white, too light for button text.
+     Checked: white on --brand 7.9:1, --brand on its 8% tint ~7:1.
+     Keep lightness <= ~0.56 so white button text stays >= 4.5:1. */
+  --brand: #2740c8;
 }
 
 /* Logo gradient (from the Synapse page on stciitphybrid.in) and wordmark font.
-   The wordmark uses the shared display font (Plus Jakarta Sans). */
+   The wordmark uses the shared sans font (DM Sans, extra bold) so the logo text stays modern, not serif. */
 @theme inline {
   --color-synapse-blue: #118ce5;
   --color-synapse-violet: #9142f6;
-  --font-wordmark: var(--stc-font-display);
+  --font-wordmark: var(--stc-font-sans);
 }

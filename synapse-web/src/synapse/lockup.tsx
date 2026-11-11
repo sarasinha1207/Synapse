@@ -6,16 +6,14 @@ import { Wordmark } from "./wordmark";
 
 interface SynapseLockupProps {
   href: string;
-  label: string;
   onDark?: boolean;
 }
 
 /** Synapse emblem + gradient wordmark + "The AI/ML Club". */
-export function SynapseLockup({ href, label, onDark = false }: SynapseLockupProps) {
+export function SynapseLockup({ href, onDark = false }: SynapseLockupProps) {
   return (
     <ClubLockup
       href={href}
-      label={label}
       onDark={onDark}
       tagline={club.tagline}
       mark={<Image src={emblem} alt="" className="h-10 w-auto flex-none rounded-sm" />}

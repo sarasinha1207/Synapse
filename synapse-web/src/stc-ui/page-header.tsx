@@ -14,16 +14,15 @@ interface PageHeaderProps {
 }
 
 /**
- * Opening band of every inner page (Events, Resources, Contact...): eyebrow, two-tone h1, lead paragraph.
- * The home page uses a bigger hero instead. The bottom padding is deliberately small so the content
- * underneath starts close to the heading.
+ * Opening band of every inner page (Events, Resources, Contact...): eyebrow, two-tone h1, lead paragraph,
+ * over the hero gradient with a slowly drifting glow. The home page uses a bigger hero instead.
  */
 export function PageHeader({ eyebrow, before, accent, lead, children }: PageHeaderProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-hero pt-[clamp(2rem,4vw,3rem)] pb-[clamp(1.25rem,2.5vw,2rem)]">
+    <section className="bg-hero glow-drift pt-[clamp(3.5rem,7vw,6rem)] pb-[clamp(3rem,6vw,5rem)]">
       <Container className="grid justify-items-center gap-4 text-center">
         <Eyebrow onTint>{eyebrow}</Eyebrow>
-        <h1 className="font-display text-title font-bold text-balance text-ink">
+        <h1 className="font-display text-title font-semibold text-balance text-ink">
           {before}
           <span className="text-brand">{accent}</span>
         </h1>

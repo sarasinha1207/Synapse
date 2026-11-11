@@ -27,10 +27,9 @@ export function BrandGroup({ children, onDark = false }: { children: ReactNode; 
   );
 }
 
+/** The link's accessible name is its visible text (club name + tagline), so voice-control users can say what they see. */
 interface ClubLockupProps {
   href: string;
-  /** Accessible name for the whole link. */
-  label: string;
   /** The club's mark (an <Image> or SVG), about 2.5rem tall. */
   mark: ReactNode;
   /** The club's name as a styled element (e.g. a gradient wordmark). */
@@ -39,9 +38,9 @@ interface ClubLockupProps {
   onDark?: boolean;
 }
 
-export function ClubLockup({ href, label, mark, name, tagline, onDark = false }: ClubLockupProps) {
+export function ClubLockup({ href, mark, name, tagline, onDark = false }: ClubLockupProps) {
   return (
-    <AppLink href={href} aria-label={label} className="flex min-w-0 items-center gap-2.5 no-underline">
+    <AppLink href={href} className="flex min-w-0 items-center gap-2.5 no-underline">
       {mark}
       <span className="grid min-w-0 gap-0.5 leading-tight">
         {name}

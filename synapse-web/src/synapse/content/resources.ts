@@ -19,7 +19,7 @@
  *  3. Newest first is the usual order, but the order here is the order on the page.
  */
 
-/** The fixed categories. To add one later, add a line here (the filter picks it up automatically). */
+/** The fixed categories. To add one later, add a line here. A category shows in the filter once it has a document. */
 export const resourceCategories = [
   { id: "study", label: "Study material" },
   { id: "revision", label: "Revision material" },

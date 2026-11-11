@@ -25,7 +25,7 @@ npm run dev          # http://localhost:3000
 | Script | Purpose |
 |---|---|
 | `npm run dev` | Development server |
-| `npm run build` | Production build (downloads the Inter and Plus Jakarta Sans Google fonts once, so it needs internet) |
+| `npm run build` | Production build (downloads the DM Sans and Fraunces Google fonts once, so it needs internet) |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
@@ -55,7 +55,7 @@ integrations/
 - **Change text:** edit the file for that page in `src/synapse/content/`. Anything marked `DRAFT` or `PLACEHOLDER` is draft copy to confirm.
 - **Add a document:** copy the PDF into `public/resources/` (file name without spaces), then copy an entry in `content/resources.ts`: set `title`, `fileName`, `category` (study, revision, quiz, roadmap or cheatsheet), `date`, `viewHref` (the Google Drive link, opens in a new tab) and `downloadHref` (`/resources/<fileName>`). Until `viewHref` exists the View button is dimmed and does nothing. A quiz can also get a `leaderboardHref`.
 - **Add an event:** copy an entry in `content/events.ts` and set `startsAt` (for example `2026-12-15T18:00:00+05:30`). Delete `sample: true` to remove the "Sample" tag. Upcoming or past is worked out automatically.
-- **Add a category:** one line in `resourceCategories` in `content/resources.ts`; the filter picks it up.
+- **Add a category:** one line in `resourceCategories` in `content/resources.ts`. It appears in the filter once at least one document uses it. File type and size ("PDF, 2.3 MB") are read from the file automatically.
 - **Change the accent colour:** edit the single `--brand` line in `src/synapse/theme.css`, then re-check contrast (`../docs/SYNAPSE-UI.md`, section 3.3).
 - **Replace a logo:** overwrite the file in `src/stc-ui/assets/` or `src/synapse/assets/` and keep the file name.
 - **Add an event skin:** `../docs/STC-UI.md`, section 6.

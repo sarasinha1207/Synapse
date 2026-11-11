@@ -56,7 +56,7 @@ export function EventsSections() {
   return (
     <>
       {/* The first section sits close under the page header (smaller top padding). */}
-      <Section id="upcoming" aria-labelledby="upcoming-title" className="pt-6 md:pt-8">
+      <Section id="upcoming" aria-labelledby="upcoming-title">
         <SectionHead headingId="upcoming-title" eyebrow={up.eyebrow} before={up.before} accent={up.accent} description={up.description} />
         {upcoming.length > 0 ? <EventGrid items={upcoming} status="Upcoming" /> : <EmptyNote>{up.empty}</EmptyNote>}
       </Section>

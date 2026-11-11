@@ -1,3 +1,5 @@
+import { statSync } from "node:fs";
+import path from "node:path";
 import { Button } from "@/stc-ui/button";
 import { CtaBand } from "@/stc-ui/cta-band";
 import { Section } from "@/stc-ui/section";
@@ -5,12 +7,27 @@ import { SectionHead } from "@/stc-ui/section-head";
 import { resourceItems, resourcesHelp, resourcesList } from "../content/resources";
 import { ResourceBrowser } from "./browser";
 
+/**
+ * "PDF, 2.3 MB" for a file in public/, read when the page is built, so it is always the real size.
+ * Undefined (nothing shown) if the file is missing.
+ */
+function fileSize(href: string): string | undefined {
+  try {
+    const bytes = statSync(path.join(process.cwd(), "public", href)).size;
+    const type = path.extname(href).slice(1).toUpperCase();
+    const mb = bytes / 1024 / 1024;
+    return `${type}, ${mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`}`;
+  } catch {
+    return undefined;
+  }
+}
+
 export function ResourcesList() {
+  const items = resourceItems.map((item) => ({ ...item, fileSize: fileSize(item.downloadHref) }));
   return (
-    // The first section sits close under the page header (smaller top padding).
-    <Section id="documents" tone="soft" aria-labelledby="documents-title" className="pt-6 md:pt-8">
+    <Section id="documents" tone="soft" aria-labelledby="documents-title">
       <SectionHead headingId="documents-title" {...resourcesList} />
-      <ResourceBrowser items={resourceItems} />
+      <ResourceBrowser items={items} />
     </Section>
   );
 }

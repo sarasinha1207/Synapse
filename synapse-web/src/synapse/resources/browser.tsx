@@ -11,17 +11,23 @@ import { resourceCategories, type ResourceCategoryId, type ResourceItem } from "
 
 type Filter = "all" | ResourceCategoryId;
 
-/** The category filter plus the grid of document cards. Filtering happens in the browser, instantly. */
-export function ResourceBrowser({ items }: { items: ResourceItem[] }) {
+/**
+ * The category filter plus the grid of document cards. Filtering happens in the browser, instantly.
+ * `fileSize` is worked out on the server (sections.tsx), because the browser cannot read the files.
+ */
+export function ResourceBrowser({ items }: { items: (ResourceItem & { fileSize?: string })[] }) {
   const [filter, setFilter] = useState<Filter>("all");
 
   const options: { value: Filter; label: string; count: number }[] = [
     { value: "all", label: "All", count: items.length },
-    ...resourceCategories.map((category) => ({
-      value: category.id as Filter,
-      label: category.label,
-      count: items.filter((item) => item.category === category.id).length,
-    })),
+    // A category appears once it has at least one document, so nobody clicks into an empty list.
+    ...resourceCategories
+      .map((category) => ({
+        value: category.id as Filter,
+        label: category.label,
+        count: items.filter((item) => item.category === category.id).length,
+      }))
+      .filter((option) => option.count > 0),
   ];
 
   const shown = filter === "all" ? items : items.filter((item) => item.category === filter);
@@ -44,6 +50,7 @@ export function ResourceBrowser({ items }: { items: ResourceItem[] }) {
               <ResourceCard
                 title={item.title}
                 fileName={item.fileName}
+                fileSize={item.fileSize}
                 categoryLabel={resourceCategories.find((category) => category.id === item.category)?.label ?? item.category}
                 dateLabel={formatPlainDate(item.date)}
                 viewHref={item.viewHref}

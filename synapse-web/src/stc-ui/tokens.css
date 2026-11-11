@@ -13,8 +13,8 @@
    Keep theme/skin selectors at specificity (0,1,0):
    [data-club="x"] and [data-event="x"], put on <html>.
 
-   Neutral values are the Tailwind "gray" scale, matching what
-   stciitphybrid.in uses. Fonts: Inter (body) and Plus Jakarta Sans (headings).
+   Neutrals are cool greys that share the brand hue (see the @theme block).
+   Fonts: DM Sans (body) and Fraunces (headings).
    ===================================================================== */
 
 /* ---- Tokens that never change per club (become Tailwind utilities) ----- */
@@ -25,8 +25,8 @@
   --radius-stc: 0.625rem;
   --radius-stc-lg: 1.125rem;
 
-  --shadow-stc-sm: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-stc-md: 0 14px 32px -14px rgb(15 23 42 / 0.22);
+  --shadow-stc-sm: 0 1px 3px rgb(14 19 48 / 0.1), 0 1px 2px -1px rgb(14 19 48 / 0.1);
+  --shadow-stc-md: 0 16px 32px -16px rgb(14 19 48 / 0.28);
 
   /* Heading scale: each level is clearly bigger than the next (about 1.4x steps).
      hero and title also use the display font; see --stc-font-display below.
@@ -36,17 +36,17 @@
        h3     card title             22px
        h4     small card / footer    17px */
   --text-hero: clamp(2.75rem, 1.5rem + 5vw, 4.75rem);
-  --text-hero--line-height: 1;
-  --text-hero--letter-spacing: -0.035em;
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.025em;
   --text-title: clamp(2.25rem, 1.5rem + 3.4vw, 3.5rem);
-  --text-title--line-height: 1.05;
-  --text-title--letter-spacing: -0.03em;
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.02em;
   --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-  --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.02em;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
   --text-h3: 1.375rem;
   --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.005em;
+  --text-h3--letter-spacing: -0.01em;
   --text-h4: 1.0625rem;
   --text-h4--line-height: 1.3;
   --text-lead: 1.125rem;
@@ -54,16 +54,16 @@
   --text-label: 0.75rem;
   --text-label--line-height: 1;
 
-  /* Neutrals (Tailwind gray, as on stciitphybrid.in) */
-  --color-soft: oklch(0.985 0.002 247.839);
-  --color-ink: oklch(0.21 0.034 264.665); /* headings, footer background */
-  --color-ink-2: oklch(0.373 0.034 259.733); /* body copy */
-  --color-muted: oklch(0.446 0.03 256.802); /* secondary copy, captions */
-  --color-line: oklch(0.928 0.006 264.531); /* borders, dividers */
-  --color-on-dark-muted: oklch(0.872 0.01 258.338);
+  /* Neutrals: cool greys that share the brand hue (~265), contrast on white in brackets */
+  --color-soft: #f6f7fc;
+  --color-ink: #0e1330; /* headings, footer background */
+  --color-ink-2: #2b3252; /* body copy (12.5:1) */
+  --color-muted: #4a5172; /* secondary copy, captions (7.7:1) */
+  --color-line: #e3e6f2; /* borders, dividers */
+  --color-on-dark-muted: #d4d8ec;
 
   /* Form fields and status messages (all checked against WCAG AA) */
-  --color-field: oklch(0.551 0.027 264.364); /* gray-500: input borders. 4.84:1 on white; UI boundaries need >= 3:1 (--color-line is only 1.24:1) */
+  --color-field: #6b7390; /* input borders. 4.7:1 on white; UI boundaries need >= 3:1 (--color-line is only 1.3:1) */
   --color-danger: oklch(0.505 0.213 27.518); /* red-700: error text. 6.42:1 on white, 5.88:1 on its tint */
   --color-danger-tint: oklch(0.971 0.013 17.38);
   --color-success: oklch(0.527 0.154 150.069); /* green-700: confirmation text. 4.94:1 on white, 4.72:1 on its tint */
@@ -72,12 +72,12 @@
 
 /* ---- Runtime tokens: these CAN change per club / event ------------------ */
 :root {
-  /* Font stacks. --font-inter is set by next/font in app/layout.tsx. */
-  --stc-font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Font stacks. --font-dm-sans is set by next/font in app/layout.tsx. */
+  --stc-font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --stc-font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  /* Display font: every heading (h1 to h4) and the club wordmark. Body text stays in the sans font.
-     --font-jakarta is set by next/font in app/layout.tsx. */
-  --stc-font-display: var(--font-jakarta), var(--stc-font-sans);
+  /* Display font: every heading (h1 to h4), a serif so headings read clearly apart from the sans body text.
+     --font-fraunces is set by next/font in app/layout.tsx. */
+  --stc-font-display: var(--font-fraunces), ui-serif, Georgia, Cambria, "Times New Roman", serif;
 
   /* Label style: eyebrow pills, fact captions, timeline stage tags.
      EVENT SKINS MAY OVERRIDE THESE THREE (e.g. --font-label: var(--stc-font-mono)). */
@@ -87,11 +87,15 @@
 
   --nav-h: 4rem;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --section-y: clamp(2.25rem, 4.5vw, 3.5rem); /* top and bottom padding of every section */
+  --section-y: clamp(3.5rem, 2rem + 5vw, 6rem); /* top and bottom padding of every section: 56px on phones -> 96px */
 
   /* Brand: the ONE colour a club or event chooses. Default = STC council blue. */
   --brand: oklch(0.546 0.245 262.881);
   --on-brand: #fff;
+
+  /* Accent: used sparingly, as a FILL or decoration only (a status dot, an underline, a ring). Never as text on white (1.9:1);
+     dark ink on it is ~9.8:1. */
+  --accent: #f5b301;
 }
 
 /* Everything derived from --brand lives in this rule. The selector list
@@ -107,7 +111,7 @@
   --brand-tint: color-mix(in oklch, var(--brand) 8%, white);
   --brand-tint-2: color-mix(in oklch, var(--brand) 16%, white);
   --brand-line: color-mix(in oklch, var(--brand) 28%, white);
-  --brand-on-dark: color-mix(in oklch, var(--brand) 50%, white); /* brand-coloured text on the dark ink background */
+  --brand-on-dark: color-mix(in oklch, var(--brand) 38%, white); /* brand-coloured text on the dark ink background */
 }
 
 /* `inline` makes utilities read var(--brand) at the point of use, so a
@@ -120,6 +124,7 @@
   --color-brand: var(--brand);
   --color-brand-on-dark: var(--brand-on-dark);
   --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
   --color-brand-hover: var(--brand-hover);
   --color-brand-deep: var(--brand-deep);
   --color-brand-end: var(--brand-end);
@@ -173,6 +178,43 @@
 /* Footer: the same dark gradient without the corner glow, running top to bottom. */
 @utility bg-footer {
   background: linear-gradient(170deg, var(--color-ink) 0%, color-mix(in oklch, var(--color-ink) 62%, var(--brand)) 100%);
+}
+
+/* Slow drifting glow behind a band's content (sections, page headers, CTA band). Decorative only.
+   Two soft brand-coloured light spots on an oversized layer that slowly moves; transform-only, so it is cheap.
+   Override the colours per band with --drift-a / --drift-b. Switched off for reduced-motion visitors. */
+/* Named glow-drift, not bg-drift: tailwind-merge would treat a bg-* name as a background colour and drop it next to bg-section-*. */
+@utility glow-drift {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(30% 35% at 25% 30%, var(--drift-a, color-mix(in oklch, var(--brand) 16%, transparent)), transparent 70%),
+      radial-gradient(28% 32% at 75% 70%, var(--drift-b, color-mix(in oklch, var(--brand) 11%, transparent)), transparent 70%);
+    animation: stc-drift 24s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes stc-drift {
+  from {
+    transform: translate3d(-7%, -5%, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate3d(7%, 6%, 0) rotate(10deg) scale(1.1);
+  }
 }
 
 @utility shadow-brand-glow {

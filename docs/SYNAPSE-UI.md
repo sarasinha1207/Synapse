@@ -19,7 +19,7 @@ Synapse is **layer 2** in the STC UI model: it supplies a colour, a logo and its
 |---|---|---|
 | Colour | `--brand` = Synapse blue (section 3) | All neutrals, derived tints, contrast rules |
 | Identity | Emblem, gradient wordmark, tagline (section 2) | STC badge, nav and footer structure |
-| Content | All page copy (section 6) | Fonts (Inter body, Plus Jakarta Sans headings), type scale, spacing, radius, shadows |
+| Content | All page copy (section 6) | Fonts (DM Sans body, Fraunces headings), type scale, spacing, radius, shadows |
 | Layout | Which sections appear, and their order (section 5) | Every component and its behaviour |
 
 If something is not listed in the left column, do not customise it for Synapse; change it in STC UI instead so every club benefits.
@@ -42,7 +42,7 @@ The emblem and the STC logo were copied from the STC website (`/DomainCards/Syna
 
 ### 2.2 Wordmark
 - Text: **SYNAPSE** (uppercase), set as live text, not an image.
-- Font: **Plus Jakarta Sans**, extra bold (800), uppercase, 0.08em letter spacing, from Google Fonts. It is the same display font the site uses for all headings. (It replaced Orbitron, which replaced Michroma.)
+- Font: **DM Sans**, extra bold (800), uppercase, 0.08em letter spacing, from Google Fonts. It is the site's body font, so the logo text stays modern while the headings are serif. (It replaced Orbitron, which replaced Michroma.)
 - Size: 17 px in the nav and footer; letter-spacing 0.06em; line height 1.1.
 - Fill: a left-to-right gradient, `linear-gradient(90deg, #118CE5 0%, #9142F6 90%)` (blue to violet), applied to the text with `background-clip: text`. These are the colours used by the wordmark on the club's STC page.
 - The gradient belongs to the wordmark only. Do not use it for buttons, backgrounds, headings or body text.
@@ -70,36 +70,44 @@ The nav and footer start with the shared brand group:
 
 ```css
 [data-club="synapse"] {
-  --brand: oklch(0.53 0.18 256);   /* about #0268d0 */
+  --brand: #2740c8;   /* ultramarine */
 }
 ```
 
-**Why not the logo blue?** The wordmark's blue, `#118CE5`, is only **3.56:1** against white, too light for button text and small labels. `--brand` is a deeper blue in the same family (hue 256 against the logo's 248) that clears AA everywhere it is used.
+**Why not the logo blue?** The wordmark's blue, `#118CE5`, is only **3.56:1** against white, too light for button text and small labels. `--brand` is an ultramarine that sits between the logo's blue and its violet (`#9142F6`), so it reads as Synapse while clearing AA everywhere it is used.
+
+**Accent (`--accent: #f5b301`, amber).** The "spark" colour, opposite blue on the wheel. Used sparingly and only as a fill or decoration: the dot on "Upcoming" event badges, the underline under the current nav page, and the ring around team-lead avatars. **Never as text on white** (1.85:1); dark ink on it is 9.8:1.
+
+**Neutrals** share the brand's hue so greys feel part of the palette: ink `#0e1330` (headings, dark bands), body `#2b3252` (12.5:1 on white), muted `#4a5172` (7.7:1), form border `#6b7390` (4.7:1; controls need 3:1), line `#e3e6f2`, soft `#f6f7fc`.
 
 ### 3.2 Derived values (computed automatically from `--brand`)
 
 | Token | Value | Role |
 |---|---|---|
-| `--brand` | `#0268d0` | Buttons, accent words in headings, icons |
-| `--brand-hover` | `#0154aa` | Button hover |
-| `--brand-deep` | `#01438b` | Dark end of CTA band, label on light buttons |
-| `--brand-end` | `#5b94e1` | Decorative only |
-| `--brand-tint` | `#ecf3fc` | Pill and icon-tile background, active nav item |
-| `--brand-tint-2` | `#dae7fa` | Hero glow |
-| `--brand-line` | `#bfd6f5` | Hover borders |
+| `--brand` | `#2740c8` | Buttons, accent words in headings, icons |
+| `--brand-hover` | `#1e33a3` | Button hover |
+| `--brand-deep` | `#162885` | Dark end of CTA band, label on light buttons |
+| `--brand-end` | `#5b7bdc` | Decorative only |
+| `--brand-tint` | `#ebf0fc` | Pill and icon-tile background, active nav item |
+| `--brand-tint-2` | `#d8e2f9` | Hero glow |
+| `--brand-line` | `#bcccf4` | Hover borders |
+| `--brand-on-dark` | `#a5baf0` | Brand-coloured heading text on the dark ink band |
 
 ### 3.3 Verified contrast (WCAG 2.x; normal text needs 4.5:1)
 
 | Pairing | Ratio | Result |
 |---|---|---|
-| White on `--brand` (primary button) | 5.38 | Pass |
-| `--brand` on white (accent word in heading) | 5.38 | Pass |
-| `--brand` on `--brand-tint` (eyebrow pill) | 4.83 | Pass |
-| `--brand` on `soft` (accent word on a grey section) | 5.16 | Pass |
-| White on `--brand-hover` | 7.38 | Pass |
-| White on `--brand-deep` (CTA band, darkest stop) | 9.65 | Pass |
-| `--brand` on `--brand-tint-2` | 4.32 | **Fail, never use** |
-| `--brand` on `--brand-end` | 1.74 | **Fail, never use** |
+| White on `--brand` (primary button) | 7.91 | Pass |
+| `--brand` on white (accent word in heading) | 7.91 | Pass |
+| `--brand` on `--brand-tint` (eyebrow pill) | 6.93 | Pass |
+| `--brand` on `soft` (accent word on a grey section) | 7.40 | Pass |
+| White on `--brand-hover` | 10.21 | Pass |
+| White on `--brand-deep` (CTA band, darkest stop) | 12.53 | Pass |
+| `--brand` on `--brand-tint-2` | 6.09 | Pass (the rule "never put brand text on tint-2" still holds for other accents) |
+| `--brand` on `--brand-end` | 2.00 | **Fail, never use** |
+| `--brand-on-dark` on ink (heading accent in the dark band) | 9.43 | Pass |
+| Ink on `--accent` | 9.81 | Pass |
+| `--accent` on white | 1.85 | **Fail as text: decoration only** |
 | Logo blue `#118CE5` on white | 3.56 | Fails as text, which is why it is not `--brand` |
 | Logo violet `#9142F6` on white | 4.87 | Wordmark only |
 
@@ -267,7 +275,7 @@ npm run lint && npm run typecheck
 - [ ] Decide who reads the doubts, who replies, and how fast, then confirm the "a Synapse member will reply" promise and the privacy line under the form
 - [ ] Add Synapse's own email and social links to the footer and the Contact page
 - [ ] Get a larger or transparent emblem from the club (current file is 304 x 375)
-- [ ] Add a square favicon and a social-share image (neither exists yet)
+- [ ] Add a social-share image (the favicon is `src/app/icon.png`, made from the emblem)
 - [ ] Decide the domain and **hosting**: the doubt form runs on the server, so it needs a Node host (such as Vercel or Netlify), not static file hosting
 - [ ] Consider rate limiting or a CAPTCHA if the form attracts spam (it only has a hidden-field trap and length limits)
 - [ ] Add Team and Projects pages later if wanted (the site is deliberately four pages for now)

@@ -26,7 +26,7 @@ const linkClass = "hover:text-white hover:underline focus-visible:outline-white"
 /** Dark navy, four columns, as on stciitphybrid.in: brand + blurb, link columns, contact, legal line. */
 export function SiteFooter({ brand, blurb, columns, contact, legal }: SiteFooterProps) {
   return (
-    <footer className="bg-footer pt-10 pb-6 text-on-dark-muted">
+    <footer className="bg-footer pt-14 pb-8 text-on-dark-muted">
       <Container>
         <div className="grid grid-cols-1 gap-8 min-[32rem]:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr]">
           <div className="col-span-full grid content-start gap-4 lg:col-span-1">

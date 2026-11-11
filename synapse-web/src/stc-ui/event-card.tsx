@@ -17,13 +17,16 @@ export interface EventCardProps {
   sample?: boolean;
 }
 
-/** A webinar or event: heading, then About, Speaker, Date, Time and Platform, each with its own icon. */
+/** A webinar or event: heading, then Date, Time, Platform, Speaker and About, each with its own icon (when and where first). */
 export function EventCard({ title, about, speaker, date, time, platform, status, sample }: EventCardProps) {
   return (
     <Card className="flex h-full flex-col gap-5 p-6">
       <div className="grid gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="stc-label rounded-full bg-brand-tint px-3 py-1.5 text-label font-semibold text-brand">{status}</span>
+          <span className="stc-label inline-flex items-center gap-2 rounded-full bg-brand-tint px-3 py-1.5 text-label font-semibold text-brand">
+            {status === "Upcoming" ? <span aria-hidden className="size-1.5 rounded-full bg-accent" /> : null}
+            {status}
+          </span>
           {sample ? (
             <span className="stc-label rounded-full border border-field px-3 py-1.5 text-label font-medium text-muted">Sample</span>
           ) : null}
@@ -31,12 +34,6 @@ export function EventCard({ title, about, speaker, date, time, platform, status,
         <h3 className="text-h3 font-semibold text-ink">{title}</h3>
       </div>
       <dl className="grid gap-4 border-t border-line pt-5">
-        <InfoRow icon={Info} label="About">
-          <span className="font-normal text-ink-2">{about}</span>
-        </InfoRow>
-        <InfoRow icon={Mic} label="Speaker">
-          {speaker}
-        </InfoRow>
         <InfoRow icon={CalendarDays} label="Date">
           {date}
         </InfoRow>
@@ -45,6 +42,12 @@ export function EventCard({ title, about, speaker, date, time, platform, status,
         </InfoRow>
         <InfoRow icon={MonitorPlay} label="Platform">
           {platform}
+        </InfoRow>
+        <InfoRow icon={Mic} label="Speaker">
+          {speaker}
+        </InfoRow>
+        <InfoRow icon={Info} label="About">
+          <span className="font-normal text-ink-2">{about}</span>
         </InfoRow>
       </dl>
     </Card>

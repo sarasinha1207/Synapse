@@ -9,6 +9,8 @@ export interface ResourceCardProps {
   title: string;
   /** Full file name, for example "Roadmap.pdf". Also the name the downloaded file gets. */
   fileName: string;
+  /** Type and size shown under the file name, for example "PDF, 2.3 MB", so people know before downloading. */
+  fileSize?: string;
   categoryLabel: string;
   /** Already formatted, e.g. "14 Oct 2026". */
   dateLabel: string;
@@ -30,6 +32,7 @@ const actionClass = "min-w-28 flex-1 justify-center";
 export function ResourceCard({
   title,
   fileName,
+  fileSize,
   categoryLabel,
   dateLabel,
   viewHref,
@@ -67,6 +70,7 @@ export function ResourceCard({
               ) : null}
             </span>
           ))}
+          {fileSize ? <span className="block text-sm font-normal text-muted">{fileSize}</span> : null}
         </InfoRow>
         <InfoRow icon={Tag} label="Category" iconOnly>
           <span className="stc-label inline-block rounded-full bg-brand-tint px-3 py-1 text-label font-semibold text-brand">

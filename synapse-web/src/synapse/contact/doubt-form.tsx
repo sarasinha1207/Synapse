@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
-import { useActionState, useEffect, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, type ReactNode, type Ref } from "react";
 import { buttonVariants } from "@/stc-ui/button";
 import { Field, Input, Select, Textarea, describedBy } from "@/stc-ui/form";
 import { cn } from "@/lib/utils";
@@ -12,10 +12,12 @@ import { limits, type DoubtField, type DoubtState } from "./validate";
 const initialState: DoubtState = { status: "idle" };
 const fieldOrder: DoubtField[] = ["name", "email", "topic", "message"];
 
-function Banner({ tone, children }: { tone: "success" | "error"; children: ReactNode }) {
+function Banner({ tone, ref, children }: { tone: "success" | "error"; ref: Ref<HTMLParagraphElement>; children: ReactNode }) {
   const Icon = tone === "success" ? CircleCheck : CircleAlert;
   return (
     <p
+      ref={ref}
+      tabIndex={-1}
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "flex items-start gap-2 rounded-stc border px-4 py-3 text-sm",
@@ -38,20 +40,31 @@ export function DoubtForm() {
   const errors = state.errors ?? {};
   const values = state.values;
   const { fields } = doubtForm;
+  const bannerRef = useRef<HTMLParagraphElement>(null);
 
-  // After a failed submit, move focus to the first field that needs fixing.
+  // After a submit, move focus (and so the scroll position) to what the visitor must read: the first field that
+  // needs fixing, or else the result banner, which sits above the form and is off screen on a phone.
   useEffect(() => {
-    if (state.status !== "error" || !state.errors) return;
+    if (state.status === "idle") return;
     const first = fieldOrder.find((field) => state.errors?.[field]);
     if (first) document.getElementById(`doubt-${first}`)?.focus();
+    else bannerRef.current?.focus();
   }, [state]);
 
   const invalid = (field: DoubtField) => (errors[field] ? true : undefined);
 
   return (
     <form action={formAction} noValidate className="grid gap-5">
-      {state.status === "success" ? <Banner tone="success">{state.message ?? doubtForm.messages.success}</Banner> : null}
-      {state.status === "error" && state.message ? <Banner tone="error">{state.message}</Banner> : null}
+      {state.status === "success" ? (
+        <Banner tone="success" ref={bannerRef}>
+          {state.message ?? doubtForm.messages.success}
+        </Banner>
+      ) : null}
+      {state.status === "error" && state.message ? (
+        <Banner tone="error" ref={bannerRef}>
+          {state.message}
+        </Banner>
+      ) : null}
 
       <Field id="doubt-name" label={fields.name.label} required error={errors.name}>
         <Input
