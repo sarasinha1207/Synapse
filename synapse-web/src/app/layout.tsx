@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { SynapseFooter, SynapseNav } from "@/synapse/chrome";
+import { NeuralBackground } from "@/synapse/neural-background";
 import "./globals.css";
 
 // DM Sans = body text, UI and the Synapse wordmark. Fraunces (a soft serif) = every heading; its optical-size
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2740c8", // = --brand in src/synapse/theme.css
+  themeColor: "#141c4b", // = --page-1, the dark blue at the top of every page (stc-ui/tokens.css)
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        {/* Animated background behind every page's content; the solid nav and footer cover it. */}
+        <NeuralBackground />
         <SynapseNav />
         {children}
         <SynapseFooter />

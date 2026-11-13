@@ -38,7 +38,7 @@ export function ResourceBrowser({ items }: { items: (ResourceItem & { fileSize?:
       <FilterChips label="Filter by category" options={options} value={filter} onChange={setFilter} />
 
       {/* Announced to screen readers whenever the filter changes. */}
-      <p role="status" className="text-center text-sm text-muted">
+      <p role="status" className="text-center text-sm text-on-dark-muted">
         Showing {shown.length} of {items.length} {items.length === 1 ? "resource" : "resources"}
         {label ? ` in ${label}` : ""}
       </p>

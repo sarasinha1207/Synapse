@@ -9,8 +9,8 @@ export function SynapseNav() {
   return (
     <SiteNav
       brand={
-        <BrandGroup>
-          <SynapseLockup href="/" />
+        <BrandGroup onDark>
+          <SynapseLockup href="/" onDark />
         </BrandGroup>
       }
       links={navLinks}

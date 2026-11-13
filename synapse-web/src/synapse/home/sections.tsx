@@ -30,7 +30,6 @@ import { about, belonging, eventsPreview, focus, hero, team, type BelongingIcon,
 import { events } from "../content/events";
 import { EmptyNote, EventGrid, splitEvents } from "../events/sections";
 import { HeroEmblem } from "./hero-emblem";
-import { NeuralField } from "./neural-field";
 
 const focusIcons: Record<FocusIcon, LucideIcon> = {
   cpu: Cpu,
@@ -54,31 +53,31 @@ const factIcons: LucideIcon[] = [Landmark, Layers, Brain];
 
 export function Hero() {
   return (
-    <section className="bg-hero glow-drift py-[clamp(4rem,9vw,7rem)]">
-      {/* The animated network sits mostly behind the emblem: faded out under the text (left on desktop, top on phones). */}
-      <NeuralField className="pointer-events-none absolute inset-0 -z-1 size-full [mask-image:linear-gradient(to_bottom,transparent_25%,black_70%)] md:[mask-image:linear-gradient(to_right,transparent_20%,black_65%)]" />
+    // The animated background is site-wide now (synapse/neural-background.tsx, rendered in app/layout.tsx).
+    <section className="py-[clamp(4rem,9vw,7rem)]">
       <Container className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div className="grid justify-items-start gap-5">
-          <Eyebrow onTint>{hero.eyebrow}</Eyebrow>
-          <h1 className="font-display text-hero font-semibold text-balance text-ink">
+          <Eyebrow>{hero.eyebrow}</Eyebrow>
+          <h1 className="font-display text-hero font-semibold text-balance text-white">
             {hero.before}
-            <span className="text-brand">{hero.accent}</span>
+            <span className="text-brand-on-dark">{hero.accent}</span>
           </h1>
-          <p className="max-w-xl text-lead text-ink-2">{hero.lead}</p>
+          <p className="max-w-xl text-lead text-on-dark-muted">{hero.lead}</p>
           <div className="flex flex-wrap gap-3">
             <Button href={hero.primary.href} size="lg">
               {hero.primary.label}
               <ArrowRight aria-hidden className="size-4" />
             </Button>
-            <Button href={hero.secondary.href} variant="secondary">
+            {/* Outlined on the dark page, so the filled blue primary button stays the one that stands out. */}
+            <Button href={hero.secondary.href} variant="outlineLight">
               {hero.secondary.label}
             </Button>
           </div>
-          <ul className="flex w-full max-w-xl flex-wrap gap-x-7 gap-y-3 border-t border-line pt-5">
+          <ul className="flex w-full max-w-xl flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-5">
             {hero.highlights.map((item) => {
               const Icon = highlightIcons[item.icon];
               return (
-                <li key={item.label} className="flex items-center gap-2.5 text-sm font-medium text-ink-2">
+                <li key={item.label} className="flex items-center gap-2.5 text-sm font-medium text-on-dark-muted">
                   <span className="grid size-8 place-items-center rounded-stc bg-white text-brand shadow-stc-sm ring-1 ring-brand-line">
                     <Icon aria-hidden className="size-4" />
                   </span>
@@ -100,12 +99,12 @@ export function About() {
       <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div className="grid justify-items-start gap-4">
           <Eyebrow>{about.eyebrow}</Eyebrow>
-          <h2 id="about-title" className="font-display text-h2 font-semibold text-balance text-ink">
+          <h2 id="about-title" className="font-display text-h2 font-semibold text-balance text-white">
             {about.before}
-            <span className="text-brand">{about.accent}</span>
+            <span className="text-brand-on-dark">{about.accent}</span>
           </h2>
-          {/* The first paragraph is the lead: larger and darker than the supporting one. */}
-          <p className="max-w-xl text-lead text-ink">{about.paragraphs[0]}</p>
+          {/* The first paragraph is the lead: larger and brighter than the supporting one. */}
+          <p className="max-w-xl text-lead text-white">{about.paragraphs[0]}</p>
           {about.paragraphs.slice(1).map((paragraph) => (
             <p key={paragraph} className="max-w-xl">
               {paragraph}
@@ -133,7 +132,7 @@ export function About() {
 export function FocusAreas() {
   const { items, ...head } = focus;
   return (
-    <Section id="focus" tone="tint" aria-labelledby="focus-title">
+    <Section id="focus" aria-labelledby="focus-title">
       <SectionHead centered headingId="focus-title" {...head} />
       {/* Eight items, four across on a wide screen = two even rows. */}
       <CardGrid columns={4}>
@@ -167,7 +166,7 @@ export function Events() {
       <SectionHead headingId="events-title" {...head} />
       {next.length > 0 ? <EventGrid items={next} status="Upcoming" /> : <EmptyNote>{empty}</EmptyNote>}
       <p className="mt-6 text-center">
-        <AppLink href={allLink.href} className="inline-flex items-center gap-1.5 font-medium text-brand underline-offset-4 hover:underline">
+        <AppLink href={allLink.href} className="inline-flex items-center gap-1.5 font-medium text-brand-on-dark underline-offset-4 hover:underline">
           {allLink.label}
           <ArrowRight aria-hidden className="size-4" />
         </AppLink>
@@ -176,11 +175,11 @@ export function Events() {
   );
 }
 
-/** The people who run the club: one card each, leads highlighted. The one dark band on the home page. */
+/** The people who run the club: one card each, leads highlighted. */
 export function Team() {
   const { members, ...head } = team;
   return (
-    <Section id="team" tone="dark" aria-labelledby="team-title">
+    <Section id="team" aria-labelledby="team-title">
       <SectionHead headingId="team-title" {...head} />
       <CardGrid>
         {members.map((member, i) => (
@@ -199,7 +198,7 @@ export function Team() {
 export function Belonging() {
   const { cards, ...head } = belonging;
   return (
-    <Section id="belonging" tone="soft" aria-labelledby="belonging-title">
+    <Section id="belonging" aria-labelledby="belonging-title">
       <SectionHead headingId="belonging-title" {...head} />
       <CardGrid>
         {cards.map((card, i) => {

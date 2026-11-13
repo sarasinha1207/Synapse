@@ -145,12 +145,12 @@ Everything else is derived from `--brand` with CSS `color-mix()` in the `oklch` 
 Each component lists what it is, how it is built, and the rules that keep it consistent. Source files are in `src/stc-ui/` of the reference implementation.
 
 ### 4.1 Navigation bar (`site-nav.tsx`, `brand.tsx`)
-- Sticky at the top, 64 px high, white at 90% opacity with a 10 px backdrop blur and the small shadow.
+- Sticky at the top, 64 px high, solid, in the page's own top blue (`--page-1`) with a faint 8%-white bottom border, so it blends into the page and the animated background never shows through it. The brand group uses its `onDark` form.
 - **Brand group, always in this order:** `[STC logo badge] | [club lockup]`.
   - STC badge: 40 px rounded square, white background (the STC logo is a white JPG), small shadow, links to the STC site.
   - Divider: 1 px wide, 28 px tall, `line` colour.
   - Club lockup: club mark (40 px tall), club name, and a one-line descriptor in label style (10 px, uppercase, muted).
-- Links are real routes (Home, Resources...): 14 px / 500, padding 8 x 14 px, radius 10. Hover = `soft` background. The current page is worked out from the URL and shown with a `--brand-tint` background, `--brand` text and `aria-current="page"`.
+- Links are real routes (Home, Resources...): 14 px / 500, padding 8 x 14 px, radius 10. Text `on-dark-muted`; hover = 10%-white background and white text. The current page is worked out from the URL and shown with a 10%-white background, white text, an `--accent` underline and `aria-current="page"`.
 - One optional primary CTA button (small size) at the right from 832 px up. The reference site uses it for **Contact Us**, the way the STC site uses a button for its Brochure.
 - Below 832 px: links collapse behind a 40 px menu button. The panel opens full width under the bar, repeats the CTA at the bottom, closes on Escape or after a tap, and the button carries `aria-expanded` and an accurate label.
 
@@ -162,15 +162,15 @@ All calls to action are links styled as buttons (to a section, a form, or anothe
 | `primary` | `--brand` fill, white text, `--brand-hover` on hover | Main action |
 | `secondary` | white fill, `line` border, ink text; hover = `--brand-tint` fill and `--brand-line` border | Second action beside a primary |
 | `light` | white fill, `--brand-deep` text | Primary action **on a brand background** (CTA band) |
-| `outlineLight` | transparent, 55% white border, white text | Second action on a brand background |
+| `outlineLight` | transparent, 55% white border, white text | Second action on a brand background **or on the dark page** (hero, 404), so the filled primary stays the one that stands out |
 
 Sizes: default (padding 12 x 20, about 44 px tall) and small (padding 8 x 16, about 36 px tall, desktop nav only). Text 14 px / 500, radius 10, optional 16 px icon with an 8 px gap.
 
 ### 4.3 Eyebrow label (`eyebrow.tsx`)
-A small pill above a heading: `--brand-tint` background, `--brand` text, label type style, padding 6 x 14 px, fully rounded.
+A small pill above a heading, made for the dark page: 10%-white "glass" background with a 15%-white ring, `--brand-on-dark` text (about 5:1), label type style, padding 6 x 14 px, fully rounded.
 
 ### 4.4 Section heading (`section-head.tsx`): the STC "two-tone" heading
-Eyebrow pill, then an h2 whose **last words are in `--brand`**, then an optional muted paragraph (max 40rem). **Centred by default** (a left-aligned heading is possible but not used on STC sites). 40 px gap below. An optional action (for example a **Leaderboard** button) can sit at the right of the heading on wide screens.
+Eyebrow pill, then a white h2 whose **last words are in `--brand-on-dark`** (light blue), then an optional `on-dark-muted` paragraph (max 40rem). **Centred by default** (a left-aligned heading is possible but not used on STC sites). 40 px gap below. An optional action (for example a **Leaderboard** button) can sit at the right of the heading on wide screens.
 Example: "Learn it, build it, **break it**".
 
 ### 4.5 Card (`card.tsx`)
@@ -187,12 +187,12 @@ Numbered rows ("Stage 01", "Day 02" ...) separated by `line` dividers. Desktop g
 Large rounded block (radius 18) with a 135-degree gradient from `--brand` to `--brand-deep`, centred white h2, a paragraph at 92% white, and one `light` plus one `outlineLight` button. White on `--brand` is the lightest pairing in the band, so it must stay at or above 4.5:1.
 
 ### 4.9 Footer (`site-footer.tsx`)
-`ink` background, white headings, `on-dark-muted` text. Four columns: **brand group + one-sentence blurb** (the STC badge sits on white so it works on dark), **club links**, **STC links** (council site, the wing page, STC events, Instagram, LinkedIn), **contact** (address, wing email, council email). Final row: a 12%-white top border and the legal line. Link hover = white with underline; focus ring = white.
+The darkest page blue (`--page-3`), the colour the page ends on, so there is no edge; white headings, `on-dark-muted` text. Four columns: **brand group + one-sentence blurb** (the STC badge sits on white so it works on dark), **club links**, **STC links** (council site, the wing page, STC events, Instagram, LinkedIn), **contact** (address, wing email, council email). Final row: a 12%-white top border and the legal line. Link hover = white with underline; focus ring = white.
 
 ### 4.10 Reveal on scroll (`reveal.tsx`)
 Content fades in and rises 8 px (250 ms, ease-out, once) as soon as it enters the view. Keep it short: after a jump to a section, cards must not look faded or unloaded.
 
-**Background motion.** Every section, page header and CTA band has the `glow-drift` utility (tokens.css): two soft brand-coloured light spots that drift slowly (24 s, transform only). Set `--drift-a` / `--drift-b` to change their colour (the dark tone and the CTA band do). The Synapse hero adds an animated neural network (`synapse/home/neural-field.tsx`) that pauses off screen. Both stop for reduced-motion visitors. Rules: never use it above the fold (it must not delay the hero), skip it entirely for reduced-motion visitors, and make content visible when JavaScript is off.
+**Background motion.** One animated layer runs behind the whole site, every page and section, except the header and footer, which are solid and cover it: a fixed full-screen canvas (`synapse/neural-background.tsx`, rendered once in `app/layout.tsx`) with four kinds of motion, all small or line-based so there are no light patches: a slowly drifting neural network (links at most 22% opacity, so text stays readable), amber signals running along its links, twinkling star specks, and an occasional shooting star. It holds 60 fps on a 4x-slowed phone and a 1920 px desktop, stops while the tab is hidden, and shows one still frame for reduced-motion visitors. Sections, page headers and the CTA band have no background effects of their own. Reveal rules: never use it above the fold (it must not delay the hero), skip it entirely for reduced-motion visitors, and make content visible when JavaScript is off.
 
 ### 4.11 Container (`container.tsx`)
 `max-width: 72rem`, centred, with the responsive gutter from 3.3. Every section wraps its content in it.
@@ -201,17 +201,13 @@ Content fades in and rises 8 px (250 ms, ease-out, once) as soon as it enters th
 One link component for the whole site. Routes inside the site (`/resources`) use the framework's client-side link, so pages change without a full reload; everything else (`https://...`, `mailto:`) is a plain anchor. Off-site links can open in a new tab, and then get `rel="noopener noreferrer"` plus a screen-reader note "(opens in a new tab)". Buttons, the nav and the footer all use it, so nobody writes a raw `<a href="/...">` to an internal page.
 
 ### 4.13 Section (`section.tsx`)
-The standard page section: top and bottom padding from 3.3, content inside the container, and a background `tone`. Neighbouring sections always differ, and each section names its heading with `aria-labelledby`.
+The standard page section: top and bottom padding from 3.3, content inside the container, and each section names its heading with `aria-labelledby`.
 
-| Tone | Background | Use |
-|---|---|---|
-| `white` | gradient: white to `--brand` at 12%, 135 degrees, plus a `--brand` glow (20%) in the bottom-right corner | Quiet content |
-| `soft` | gradient: pale grey (ink at 9%) to `soft`, 135 degrees, plus a `--brand` glow (18%) in the top-left corner | Quiet content, alternating with white |
-| `tint` | gradient: `--brand` at 9% to `--brand` at 28%, 135 degrees, plus a `--brand` glow (22%) in the bottom-left corner | To lift a section, for example the focus areas |
-| `dark` | gradient: `ink` to a deep brand blue (`ink` 58% + `--brand`), 135 degrees, plus a strong `--brand` glow (55%) in the top-right corner | One strong band per page (for example the team). Never the last section, because the footer is dark too. The section heading switches to white text, `on-dark-muted` description and `--brand-on-dark` accent words; cards stay white |
+**One dark background for the whole page.** Sections, the hero and page headers have no background of their own. The page has a single gradient (`bg-page` on `<body>`) in three bands that blend where they meet: the top 40% **dark blue** (`--page-1`, `--brand` 20% + `ink`, about `#141c4b`), the next 40% **darker blue** (`--page-2`, `ink` darkened 20%, about `#070b21`), the last 20% **darkest blue** (`--page-3`, `ink` darkened 50%, about `#02030c`). The animated background (4.10) shows through it everywhere except the header and footer. The footer is `--page-3`, so the page runs into it without an edge.
+Text placed straight on the page is light: white headings, `--brand-on-dark` accent words, `on-dark-muted` body text (all at least 5:1 on every band). Cards, the form and the CTA band keep their own backgrounds and dark text. Secondary buttons on the page use `outlineLight`. The focus ring is two-tone (`--brand-on-dark` outline around an `ink` halo) so it shows on the dark page and on white cards.
 
 ### 4.14 Page header (`page-header.tsx`)
-The opening band of every **inner** page (Resources, Contact...): centred eyebrow pill, two-tone h1 at page-title size (36 to 56 px), one lead paragraph, on the same pale brand-colour background as the home hero (`bg-hero`: `--brand-tint` deepening to `--brand` at 24%, with a brand glow). On this background the eyebrow pill turns white with a `--brand-line` border (`onTint`), as it does in a `tint` section. The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
+The opening band of every **inner** page (Resources, Contact...): centred eyebrow pill, two-tone h1 at page-title size (36 to 56 px), one lead paragraph, on the page background (no band colour of its own). The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
 
 ### 4.15 Info row, event card, resource card and filter chips (`info-row.tsx`, `event-card.tsx`, `resource-card.tsx`, `filter-chips.tsx`)
 **Info row.** One fact with its own icon: a 36 px rounded tile in `--brand-tint` holding an 18 px `--brand` icon, then a label (label style, `muted`) above the value (500 weight, `ink`). In "icon only" mode the caption is hidden visually (screen readers still read it) and only the icon and value show; long values such as file names wrap instead of spilling out of the card. Every row of every card uses it, so each kind of information has the same icon everywhere (speaker = microphone, date = calendar, time = clock, platform = screen, document = file, category = tag).
@@ -249,20 +245,20 @@ A team member in a static card (no hover lift): a 56 px round avatar showing the
 A club site has **four pages**: Home, Events, Resources and Contact Us. The nav and footer belong to the page shell (the layout), not to each page.
 
 ### 5.1 Club home page
-Section backgrounds change from one block to the next (white, `tint`, `dark`, `soft`; see the Section component for the tones):
+All blocks share the page's single dark background (dark blue, then darker, then darkest into the footer; see 4.13):
 
-1. **Hero** (pale brand-colour background: `--brand-tint` deepening to `--brand-tint-2`, a faint dot grid and a brand glow; the highlight icons sit in white tiles), **left-aligned in two columns**: on the left an eyebrow, two-tone h1, lead paragraph, primary + secondary button, and a divider with three icon highlights; on the right the club's artwork in two faint rings with two small floating tags. On phones the artwork stacks beneath the text
-2. **About** (white), **left-aligned in two columns**: eyebrow, two-tone h2, a larger lead paragraph and a supporting paragraph; beside them an "At a glance" card whose rows (council, wing, focus) each have an icon and divider lines
-3. **Key focus areas** (`tint`): centred heading and eight icon cards in fixed columns (1, then 2 across, then 4 across = two even rows) so no card is left alone on a row
-4. **Events** (white): heading and the next few **upcoming** event cards, with a "See all events" link (or a short note when none are upcoming)
-5. **Team** (`dark`): a heading ("Meet the team") and one person card per member, three across on a wide screen, centred. Leads (any position other than "Member") get a filled avatar
-6. **Where we belong** (`soft`): a heading ("Synapse is part of TATVA") and three short cards side by side: the **purpose of the council**, the **purpose of the wing**, and **how the club completes that vision** (highlighted with the brand tint). Keep it to purpose only: no lists of wings, sub-clubs or statistics
+1. **Hero** (an animated neural network behind the artwork, see 4.10; the highlight icons sit in white tiles), **left-aligned in two columns**: on the left an eyebrow, two-tone h1, lead paragraph, primary + secondary button, and a divider with three icon highlights; on the right the club's artwork in two faint rings with two small floating tags. On phones the artwork stacks beneath the text
+2. **About**, **left-aligned in two columns**: eyebrow, two-tone h2, a larger lead paragraph and a supporting paragraph; beside them an "At a glance" card whose rows (council, wing, focus) each have an icon and divider lines
+3. **Key focus areas**: centred heading and eight icon cards in fixed columns (1, then 2 across, then 4 across = two even rows) so no card is left alone on a row
+4. **Events**: heading and the next few **upcoming** event cards, with a "See all events" link (or a short note when none are upcoming)
+5. **Team**: a heading ("Meet the team") and one person card per member, three across on a wide screen, centred. Leads (any position other than "Member") get a filled avatar
+6. **Where we belong** (last, so it fades into the footer): a heading ("Synapse is part of TATVA") and three short cards side by side: the **purpose of the council**, the **purpose of the wing**, and **how the club completes that vision** (highlighted with the brand tint). Keep it to purpose only: no lists of wings, sub-clubs or statistics
 
 Anchors: `#about`, `#focus`, `#events`, `#team`, `#belonging`.
 
 ### 5.2 Events and Resources pages ("list" pages)
-Page header, then the lists, then (on Resources) a closing CTA band that points to Contact. The page header and every section use the normal padding (no tightened first section). Tones: Events = white then `tint`; Resources = `soft` then a white section holding the CTA band; Contact = `soft`.
-- **Events:** two sections, **Upcoming events** (white) and **Past events** (`tint`), each a grid of event cards. Upcoming is sorted soonest first and past most recent first; an event moves from one to the other by itself (3 hours after it starts), so the page is rebuilt at least hourly. Each section has a friendly empty message.
+Page header, then the lists, then (on Resources) a closing CTA band that points to Contact. The page header and every section use the normal padding (no tightened first section).
+- **Events:** two sections, **Upcoming events** and **Past events**, each a grid of event cards. Upcoming is sorted soonest first and past most recent first; an event moves from one to the other by itself (3 hours after it starts), so the page is rebuilt at least hourly. Each section has a friendly empty message.
 - **Resources:** a single **Browse resources** section with the category filter above one grid of resource cards. Categories are a fixed list (Study material, Revision material, Quiz, Roadmap, Cheat sheet) plus "All". Documents are PDFs kept in the site's `public/resources` folder.
 - Cards sit in the **centred card grid** (4.17): equal-width cards, three across on a wide screen, and a short last row or a single card stays in the middle of the page.
 - Everything is filled from typed data files; adding an item means adding one entry.

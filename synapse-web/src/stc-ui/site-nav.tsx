@@ -26,7 +26,7 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Frosted sticky nav. On phones the links collapse into a menu that closes on Escape or after a tap. */
+/** Solid dark sticky nav (pass a brand built with onDark). On phones the links collapse into a menu that closes on Escape or after a tap. */
 export function SiteNav({ brand, links, cta }: SiteNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -49,7 +49,9 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
   const ctaCurrent = cta && isActive(pathname, cta.href) ? "page" : undefined;
 
   return (
-    <header className="sticky top-0 z-50 h-(--nav-h) bg-white/90 shadow-stc-sm backdrop-blur-[10px]">
+    // Solid, in the same blue as the top of the page (--page-1), so it blends in and the animated background
+    // never shows through it.
+    <header className="sticky top-0 z-50 h-(--nav-h) border-b border-white/8 bg-(--page-1)">
       <Container className="flex h-full items-center gap-4">
         {brand}
 
@@ -61,7 +63,7 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
           aria-controls={menuId}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}
-          className="inline-grid size-10 cursor-pointer place-items-center rounded-stc border border-line bg-white text-ink md:hidden"
+          className="inline-grid size-10 cursor-pointer place-items-center rounded-stc border border-white/20 bg-white/5 text-white md:hidden"
         >
           {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
         </button>
@@ -72,7 +74,7 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
           className={cn(
             "items-center gap-1",
             open
-              ? "absolute inset-x-0 top-(--nav-h) flex flex-col items-stretch border-t border-line bg-white px-(--gutter) pt-3 pb-4 shadow-stc-md"
+              ? "absolute inset-x-0 top-(--nav-h) flex flex-col items-stretch border-t border-white/8 bg-(--page-1) px-(--gutter) pt-3 pb-4 shadow-stc-md"
               : "hidden",
             "md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none",
           )}
@@ -83,7 +85,7 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
               href={link.href}
               onClick={close}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
-              className="block rounded-stc px-3.5 py-2 text-sm font-medium text-ink-2 hover:bg-soft aria-[current=page]:bg-brand-tint aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              className="block rounded-stc px-3.5 py-2 text-sm font-medium text-on-dark-muted hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {link.label}
             </AppLink>

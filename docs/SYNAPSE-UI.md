@@ -78,7 +78,9 @@ The nav and footer start with the shared brand group:
 
 **Accent (`--accent: #f5b301`, amber).** The "spark" colour, opposite blue on the wheel. Used sparingly and only as a fill or decoration: the dot on "Upcoming" event badges, the underline under the current nav page, and the ring around team-lead avatars. **Never as text on white** (1.85:1); dark ink on it is 9.8:1.
 
-**Neutrals** share the brand's hue so greys feel part of the palette: ink `#0e1330` (headings, dark bands), body `#2b3252` (12.5:1 on white), muted `#4a5172` (7.7:1), form border `#6b7390` (4.7:1; controls need 3:1), line `#e3e6f2`, soft `#f6f7fc`.
+**Neutrals** share the brand's hue so greys feel part of the palette: ink `#0e1330` (nav, dark text on cards), body `#2b3252` (12.5:1 on white), muted `#4a5172` (7.7:1), form border `#6b7390` (4.7:1; controls need 3:1), line `#e3e6f2`, soft `#f6f7fc`.
+
+**Page background (dark).** The whole site sits on one dark gradient: dark blue `#141c4b` for the top 40% of a page, darker blue `#070b21` for the next 40%, darkest blue `#02030c` for the last 20% and the footer. An animated neural-network and star background runs behind every page (not the header or footer). Text on it: white headings, light-blue accent words `#a5baf0`, light grey-blue body text `#d4d8ec`. Cards stay white with dark text.
 
 ### 3.2 Derived values (computed automatically from `--brand`)
 
@@ -91,8 +93,7 @@ The nav and footer start with the shared brand group:
 | `--brand-tint` | `#ebf0fc` | Pill and icon-tile background, active nav item |
 | `--brand-tint-2` | `#d8e2f9` | Hero glow |
 | `--brand-line` | `#bcccf4` | Hover borders |
-| `--brand-on-dark` | `#a5baf0` | Brand-coloured heading text on the dark ink band |
-
+| `--brand-on-dark` | `#a5baf0` | Accent words and links on the dark page (about 7:1 on the darkest band it sits on) |
 ### 3.3 Verified contrast (WCAG 2.x; normal text needs 4.5:1)
 
 | Pairing | Ratio | Result |
@@ -104,9 +105,7 @@ The nav and footer start with the shared brand group:
 | White on `--brand-hover` | 10.21 | Pass |
 | White on `--brand-deep` (CTA band, darkest stop) | 12.53 | Pass |
 | `--brand` on `--brand-tint-2` | 6.09 | Pass (the rule "never put brand text on tint-2" still holds for other accents) |
-| `--brand` on `--brand-end` | 2.00 | **Fail, never use** |
-| `--brand-on-dark` on ink (heading accent in the dark band) | 9.43 | Pass |
-| Ink on `--accent` | 9.81 | Pass |
+| `--brand` on `--brand-end` | 2.00 | **Fail, never use** || Ink on `--accent` | 9.81 | Pass |
 | `--accent` on white | 1.85 | **Fail as text: decoration only** |
 | Logo blue `#118CE5` on white | 3.56 | Fails as text, which is why it is not `--brand` |
 | Logo violet `#9142F6` on white | 4.87 | Wordmark only |

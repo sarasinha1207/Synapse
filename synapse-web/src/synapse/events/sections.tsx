@@ -55,12 +55,11 @@ export function EventsSections() {
   const { upcoming: up, past: pa } = eventsSections;
   return (
     <>
-      {/* The first section sits close under the page header (smaller top padding). */}
       <Section id="upcoming" aria-labelledby="upcoming-title">
         <SectionHead headingId="upcoming-title" eyebrow={up.eyebrow} before={up.before} accent={up.accent} description={up.description} />
         {upcoming.length > 0 ? <EventGrid items={upcoming} status="Upcoming" /> : <EmptyNote>{up.empty}</EmptyNote>}
       </Section>
-      <Section id="past" tone="tint" aria-labelledby="past-title">
+      <Section id="past" aria-labelledby="past-title">
         <SectionHead headingId="past-title" eyebrow={pa.eyebrow} before={pa.before} accent={pa.accent} description={pa.description} />
         {past.length > 0 ? <EventGrid items={past} status="Past" /> : <EmptyNote>{pa.empty}</EmptyNote>}
       </Section>

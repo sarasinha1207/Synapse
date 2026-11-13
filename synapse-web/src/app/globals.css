@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark; /* dark scrollbars and native pop-ups (select menus) to match the dark page */
   }
 
   html {
@@ -15,7 +15,9 @@
   }
 
   body {
-    @apply bg-white leading-[1.6] text-ink-2 antialiased;
+    /* bg-page: the one dark-blue gradient behind the whole page (stc-ui/tokens.css). Text on it is light by default;
+       white surfaces (cards, form) set their own dark text. */
+    @apply bg-page leading-[1.6] text-on-dark-muted antialiased;
   }
 
   /* Every heading level uses the display font; body text stays in the sans font. */
@@ -31,9 +33,12 @@
     stroke-width: 1.75;
   }
 
+  /* Two-tone ring: a light outline around a dark inner halo, so it is clearly visible both on the dark page and on
+     white cards. Form fields inside cards override the outline colour with the brand blue. */
   :focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 3px;
+    outline: 2px solid var(--brand-on-dark);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
     border-radius: 4px;
   }
 

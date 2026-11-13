@@ -111,7 +111,12 @@
   --brand-tint: color-mix(in oklch, var(--brand) 8%, white);
   --brand-tint-2: color-mix(in oklch, var(--brand) 16%, white);
   --brand-line: color-mix(in oklch, var(--brand) 28%, white);
-  --brand-on-dark: color-mix(in oklch, var(--brand) 38%, white); /* brand-coloured text on the dark ink background */
+  --brand-on-dark: color-mix(in oklch, var(--brand) 38%, white); /* brand-coloured text on the dark page */
+
+  /* The dark page: three blues made from the brand colour and the ink navy, lightest at the top. */
+  --page-1: color-mix(in oklch, var(--brand) 20%, var(--color-ink)); /* dark blue: top 40% of the page */
+  --page-2: color-mix(in oklch, var(--color-ink), black 20%); /* darker blue: next 40% */
+  --page-3: color-mix(in oklch, var(--color-ink), black 50%); /* darkest blue: last 20% and the footer */
 }
 
 /* `inline` makes utilities read var(--brand) at the point of use, so a
@@ -140,81 +145,25 @@
   letter-spacing: var(--label-tracking);
 }
 
-/* Hero and page-header background: a clear pale brand colour, deepening to the right where the artwork sits.
-   Text sits on the --brand-tint part (left), so --brand headings stay >= 4.5:1; never put --brand text on --brand-tint-2. */
-@utility bg-hero {
-  background:
-    radial-gradient(60rem 28rem at 88% -10%, color-mix(in oklch, var(--brand) 30%, white), transparent 70%),
-    linear-gradient(to bottom right, var(--brand-tint) 0%, var(--brand-tint) 35%, color-mix(in oklch, var(--brand) 24%, white) 100%);
+/* The page background (on <body>): ONE dark gradient down the whole page. The top 40% is dark blue (--page-1), the
+   next 40% darker blue (--page-2) and the last 20% the darkest blue (--page-3), blending smoothly where they meet.
+   Sections, the hero and page headers are transparent, so there are no edges between them.
+   Text on it is light: white headings, --color-on-dark-muted body text, --brand-on-dark accent words. */
+@utility bg-page {
+  background: linear-gradient(
+    to bottom,
+    var(--page-1) 0%,
+    var(--page-1) 32%,
+    var(--page-2) 48%,
+    var(--page-2) 72%,
+    var(--page-3) 88%,
+    var(--page-3) 100%
+  );
 }
 
-/* Section backgrounds. Every tone is a gentle diagonal gradient, never flat.
-   Keep the far end light enough for text: brand-coloured headings are large (>= 3:1 needed) and body text is ink/muted. */
-@utility bg-section-white {
-  background:
-    radial-gradient(50rem 24rem at 100% 100%, color-mix(in oklch, var(--brand) 20%, transparent), transparent 70%),
-    linear-gradient(135deg, #fff 0%, color-mix(in oklch, var(--brand) 12%, white) 100%);
-}
-
-@utility bg-section-soft {
-  background:
-    radial-gradient(50rem 24rem at 0% 0%, color-mix(in oklch, var(--brand) 18%, transparent), transparent 70%),
-    linear-gradient(135deg, color-mix(in oklch, var(--color-ink) 9%, white) 0%, var(--color-soft) 100%);
-}
-
-@utility bg-section-tint {
-  background:
-    radial-gradient(50rem 24rem at 0% 100%, color-mix(in oklch, var(--brand) 22%, transparent), transparent 70%),
-    linear-gradient(135deg, color-mix(in oklch, var(--brand) 9%, white) 0%, color-mix(in oklch, var(--brand) 28%, white) 100%);
-}
-
-/* Dark: ink navy shading clearly towards a deep brand blue, plus a brand glow in one corner. */
-@utility bg-dark-section {
-  background:
-    radial-gradient(52rem 24rem at 88% 0%, color-mix(in oklch, var(--brand) 55%, transparent), transparent 70%),
-    linear-gradient(135deg, var(--color-ink) 0%, color-mix(in oklch, var(--color-ink) 58%, var(--brand)) 100%);
-}
-
-/* Footer: the same dark gradient without the corner glow, running top to bottom. */
+/* Footer: the darkest blue, the same colour the page ends on, so there is no edge. */
 @utility bg-footer {
-  background: linear-gradient(170deg, var(--color-ink) 0%, color-mix(in oklch, var(--color-ink) 62%, var(--brand)) 100%);
-}
-
-/* Slow drifting glow behind a band's content (sections, page headers, CTA band). Decorative only.
-   Two soft brand-coloured light spots on an oversized layer that slowly moves; transform-only, so it is cheap.
-   Override the colours per band with --drift-a / --drift-b. Switched off for reduced-motion visitors. */
-/* Named glow-drift, not bg-drift: tailwind-merge would treat a bg-* name as a background colour and drop it next to bg-section-*. */
-@utility glow-drift {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -25%;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(30% 35% at 25% 30%, var(--drift-a, color-mix(in oklch, var(--brand) 16%, transparent)), transparent 70%),
-      radial-gradient(28% 32% at 75% 70%, var(--drift-b, color-mix(in oklch, var(--brand) 11%, transparent)), transparent 70%);
-    animation: stc-drift 24s ease-in-out infinite alternate;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &::before {
-      animation: none;
-    }
-  }
-}
-
-@keyframes stc-drift {
-  from {
-    transform: translate3d(-7%, -5%, 0) rotate(0deg) scale(1);
-  }
-  to {
-    transform: translate3d(7%, 6%, 0) rotate(10deg) scale(1.1);
-  }
+  background: var(--page-3);
 }
 
 @utility shadow-brand-glow {

@@ -38,17 +38,12 @@ export function SectionHead({
     >
       <div className={cn("grid gap-3", centered ? "justify-items-center" : "justify-items-start")}>
         <Eyebrow>{eyebrow}</Eyebrow>
-        {/* On a "dark" Section (see section.tsx) the text switches to light colours. */}
-        <h2
-          id={headingId}
-          className="font-display text-h2 font-semibold text-balance text-ink group-data-[tone=dark]/section:text-white"
-        >
+        {/* Sits on the dark page: white heading, light-blue accent words, light grey-blue description. */}
+        <h2 id={headingId} className="font-display text-h2 font-semibold text-balance text-white">
           {before}
-          <span className="text-brand group-data-[tone=dark]/section:text-brand-on-dark">{accent}</span>
+          <span className="text-brand-on-dark">{accent}</span>
         </h2>
-        {description ? (
-          <p className="max-w-160 text-muted group-data-[tone=dark]/section:text-on-dark-muted">{description}</p>
-        ) : null}
+        {description ? <p className="max-w-160 text-on-dark-muted">{description}</p> : null}
       </div>
       {action && !centered ? <div className="flex-none">{action}</div> : null}
     </div>

@@ -9,7 +9,7 @@ import { DoubtForm } from "./doubt-form";
 /** The doubt form on the left, other ways to reach the club on the right (stacked on phones). */
 export function ContactSection() {
   return (
-    <Section id="doubts" tone="soft" aria-labelledby="doubt-form-title">
+    <Section id="doubts" aria-labelledby="doubt-form-title">
       {/* The form block as a whole sits in the middle of the page; the form's own text stays left-aligned, as forms should. */}
       <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1.4fr_1fr] md:items-start">
         <Card interactive={false} className="gap-5 p-6 md:p-7">

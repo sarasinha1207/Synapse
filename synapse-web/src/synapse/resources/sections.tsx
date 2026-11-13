@@ -25,7 +25,7 @@ function fileSize(href: string): string | undefined {
 export function ResourcesList() {
   const items = resourceItems.map((item) => ({ ...item, fileSize: fileSize(item.downloadHref) }));
   return (
-    <Section id="documents" tone="soft" aria-labelledby="documents-title">
+    <Section id="documents" aria-labelledby="documents-title">
       <SectionHead headingId="documents-title" {...resourcesList} />
       <ResourceBrowser items={items} />
     </Section>

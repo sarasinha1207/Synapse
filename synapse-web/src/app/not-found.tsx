@@ -13,7 +13,7 @@ export default function NotFound() {
       <PageHeader {...header}>
         <div className="mt-2 mb-6 flex flex-wrap justify-center gap-3">
           <Button href={primary.href}>{primary.label}</Button>
-          <Button href={secondary.href} variant="secondary">
+          <Button href={secondary.href} variant="outlineLight">
             {secondary.label}
           </Button>
         </div>
