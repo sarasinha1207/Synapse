@@ -80,7 +80,7 @@ The nav and footer start with the shared brand group:
 
 **Neutrals** share the brand's hue so greys feel part of the palette: ink `#0e1330` (nav, dark text on cards), body `#2b3252` (12.5:1 on white), muted `#4a5172` (7.7:1), form border `#6b7390` (4.7:1; controls need 3:1), line `#e3e6f2`, soft `#f6f7fc`.
 
-**Page background (dark).** The whole site sits on one dark gradient: dark blue `#141c4b` for the top 40% of a page, darker blue `#070b21` for the next 40%, darkest blue `#02030c` for the last 20% and the footer. An animated neural-network and star background runs behind every page (not the header or footer). Text on it: white headings, light-blue accent words `#a5baf0`, light grey-blue body text `#d4d8ec`. Cards stay white with dark text.
+**Page background (dark).** The whole site sits on one dark gradient: dark blue `#141c4b` for the top 40% of a page, darker blue `#070b21` for the next 40%, darkest blue `#02030c` for the last 20% and the footer. An animated neural-network and star background runs behind every page (not the header or footer). Text on it: white headings, light-blue accent words `#a5baf0`, light grey-blue body text `#d4d8ec`. Cards, the contact form and the tags are dark too: a solid `--surface` blue (the top page blue lightened 7%), white headings, `#d4d8ec` body text, `#aab3d6` labels and captions, `#8a93b8` form borders, light red `#fca5a5` for errors and light green `#86efac` for success. Every text pair passes AA (lowest 4.99:1).
 
 ### 3.2 Derived values (computed automatically from `--brand`)
 
@@ -152,7 +152,7 @@ Each card shows: the **event heading**, **About**, **Speaker**, **Date**, **Time
 | Section | Anchor | Background | Content | Status |
 |---|---|---|---|---|
 | Header | - | pale brand blue + glow | "Everything we share, **in one place**" | Draft |
-| Browse resources | `#documents` | white | A category filter (All, Study material, Revision material, Quiz, Roadmap, Cheat sheet, each with a count) above one grid of document cards | Two real documents so far |
+| Documents (no visible heading) | `#documents` | page background | A category filter (All, Study material, Revision material, Quiz, Roadmap, Cheat sheet, each with a count) above one grid of document cards | Two real documents so far |
 | Help band | - | white | "Stuck on something?" with an **Ask a doubt** button to the Contact page | Draft |
 
 Each document card shows: the **heading**, then three icon-only rows (the **full document name**, for example `Roadmap.pdf`; the **category**; the **date it was provided**), and two buttons: **View** (a Google Drive link that opens in a new tab) and **Download** (the PDF from the site's own folder). A quiz can also have a **Leaderboard** button.

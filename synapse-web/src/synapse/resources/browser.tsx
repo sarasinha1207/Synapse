@@ -20,14 +20,12 @@ export function ResourceBrowser({ items }: { items: (ResourceItem & { fileSize?:
 
   const options: { value: Filter; label: string; count: number }[] = [
     { value: "all", label: "All", count: items.length },
-    // A category appears once it has at least one document, so nobody clicks into an empty list.
-    ...resourceCategories
-      .map((category) => ({
-        value: category.id as Filter,
-        label: category.label,
-        count: items.filter((item) => item.category === category.id).length,
-      }))
-      .filter((option) => option.count > 0),
+    // Every category is always shown, with its count (an empty one shows a friendly "nothing here yet" note).
+    ...resourceCategories.map((category) => ({
+      value: category.id as Filter,
+      label: category.label,
+      count: items.filter((item) => item.category === category.id).length,
+    })),
   ];
 
   const shown = filter === "all" ? items : items.filter((item) => item.category === filter);
@@ -62,8 +60,8 @@ export function ResourceBrowser({ items }: { items: (ResourceItem & { fileSize?:
           ))}
         </CardGrid>
       ) : (
-        <Card interactive={false} className="mx-auto flex max-w-xl items-center justify-center gap-3 text-center text-muted">
-          <FolderOpen aria-hidden className="size-5 flex-none text-brand" />
+        <Card interactive={false} className="mx-auto flex max-w-xl items-center justify-center gap-3 text-center text-on-dark-subtle">
+          <FolderOpen aria-hidden className="size-5 flex-none text-brand-on-dark" />
           Nothing in {label ?? "this category"} yet. Check back soon, or pick another category.
         </Card>
       )}

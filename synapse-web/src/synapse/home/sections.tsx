@@ -53,7 +53,7 @@ const factIcons: LucideIcon[] = [Landmark, Layers, Brain];
 
 export function Hero() {
   return (
-    // The animated background is site-wide now (synapse/neural-background.tsx, rendered in app/layout.tsx).
+    // The animated background is site-wide (synapse/site-background.tsx, rendered in app/layout.tsx).
     <section className="py-[clamp(4rem,9vw,7rem)]">
       <Container className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <div className="grid justify-items-start gap-5">
@@ -78,7 +78,7 @@ export function Hero() {
               const Icon = highlightIcons[item.icon];
               return (
                 <li key={item.label} className="flex items-center gap-2.5 text-sm font-medium text-on-dark-muted">
-                  <span className="grid size-8 place-items-center rounded-stc bg-white text-brand shadow-stc-sm ring-1 ring-brand-line">
+                  <span className="grid size-8 place-items-center rounded-stc bg-white/8 text-brand-on-dark ring-1 ring-white/15">
                     <Icon aria-hidden className="size-4" />
                   </span>
                   {item.label}
@@ -113,10 +113,10 @@ export function About() {
         </div>
 
         <Card interactive={false} className="gap-0 overflow-hidden p-0">
-          <p className="stc-label border-b border-line bg-soft px-6 py-3.5 text-label font-semibold text-muted">
+          <p className="stc-label border-b border-white/10 bg-white/5 px-6 py-3.5 text-label font-semibold text-on-dark-subtle">
             {about.factsTitle}
           </p>
-          <dl className="divide-y divide-line">
+          <dl className="divide-y divide-white/10">
             {about.facts.map((fact, i) => (
               <InfoRow key={fact.label} icon={factIcons[i % factIcons.length]} label={fact.label} className="px-6 py-4">
                 {fact.value}
@@ -145,8 +145,8 @@ export function FocusAreas() {
                   <CardIcon>
                     <Icon aria-hidden className="size-6" strokeWidth={1.75} />
                   </CardIcon>
-                  <h3 className="text-h3 font-semibold text-ink">{item.title}</h3>
-                  <p className="text-[0.9375rem] text-muted">{item.description}</p>
+                  <h3 className="text-h3 font-semibold text-white">{item.title}</h3>
+                  <p className="text-[0.9375rem] text-on-dark-subtle">{item.description}</p>
                 </Card>
               </Reveal>
             </li>
@@ -208,13 +208,13 @@ export function Belonging() {
               <Reveal delay={i * 0.1} className="h-full">
                 <Card
                   interactive={false}
-                  className={cn("h-full gap-3 p-6", card.highlight && "border-brand-line bg-brand-tint")}
+                  className={cn("h-full gap-3 p-6", card.highlight && "border-brand-on-dark/40 bg-brand/20")}
                 >
-                  <CardIcon className={card.highlight ? "bg-white" : undefined}>
+                  <CardIcon className={card.highlight ? "bg-white/10" : undefined}>
                     <Icon aria-hidden className="size-6" strokeWidth={1.75} />
                   </CardIcon>
-                  <h3 className="text-h3 font-semibold text-ink">{card.title}</h3>
-                  <p className="text-[0.9375rem] text-ink-2">{card.text}</p>
+                  <h3 className="text-h3 font-semibold text-white">{card.title}</h3>
+                  <p className="text-[0.9375rem] text-on-dark-muted">{card.text}</p>
                 </Card>
               </Reveal>
             </li>

@@ -1,8 +1,7 @@
-/** Contact Us page copy: the doubt form and the "other ways to reach us" card. */
+/** Contact Us page copy: the doubt form, the coordinators card, "other ways to reach us" and "what happens next". */
 import { reach } from "./site";
 
 export const contactHeader = {
-  eyebrow: "Contact us",
   before: "Got a doubt? ",
   accent: "Ask us",
   lead: "Stuck on a concept, a quiz question or a shared material? Send it here and a Synapse member will reply by email.",
@@ -40,6 +39,22 @@ export const doubtForm = {
     notConfigured: `Doubt submissions are not switched on yet. Please email us at ${fallbackEmail} instead.`,
     deliveryFailed: `We could not send your doubt just now. Please try again, or email us at ${fallbackEmail}.`,
   },
+};
+
+/** The people who lead the club come from the team list in home.ts (everyone there with an email). */
+export const contactCoordinators = {
+  title: "Talk to a coordinator",
+  text: "For questions about the club or its events, write to a coordinator directly.",
+};
+
+/** What happens after someone sends the form. Keep it to what really happens (no promised reply time). */
+export const contactSteps = {
+  title: "What happens next",
+  steps: [
+    "You send your doubt with the form.",
+    "A Synapse member reads it and works out an answer.",
+    "The answer reaches you by email.",
+  ],
 };
 
 export const contactAside = {

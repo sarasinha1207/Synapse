@@ -55,8 +55,9 @@ integrations/
 - **Change text:** edit the file for that page in `src/synapse/content/`. Anything marked `DRAFT` or `PLACEHOLDER` is draft copy to confirm.
 - **Add a document:** copy the PDF into `public/resources/` (file name without spaces), then copy an entry in `content/resources.ts`: set `title`, `fileName`, `category` (study, revision, quiz, roadmap or cheatsheet), `date`, `viewHref` (the Google Drive link, opens in a new tab) and `downloadHref` (`/resources/<fileName>`). Until `viewHref` exists the View button is dimmed and does nothing. A quiz can also get a `leaderboardHref`.
 - **Add an event:** copy an entry in `content/events.ts` and set `startsAt` (for example `2026-12-15T18:00:00+05:30`). Delete `sample: true` to remove the "Sample" tag. Upcoming or past is worked out automatically.
-- **Add a category:** one line in `resourceCategories` in `content/resources.ts`. It appears in the filter once at least one document uses it. File type and size ("PDF, 2.3 MB") are read from the file automatically.
+- **Add a category:** one line in `resourceCategories` in `content/resources.ts`; the filter shows it straight away (with a count of 0 until a document uses it). File type and size ("PDF, 2.3 MB") are read from the file automatically.
 - **Change the accent colour:** edit the single `--brand` line in `src/synapse/theme.css`, then re-check contrast (`../docs/SYNAPSE-UI.md`, section 3.3).
+- **The animated background** (neural network) is `src/synapse/backgrounds/network.ts`, run by `src/synapse/site-background.tsx`. `backgrounds/run-canvas.ts` handles sizing, pausing in hidden tabs and reduced motion, so a different animation only needs a new scene file.
 - **Replace a logo:** overwrite the file in `src/stc-ui/assets/` or `src/synapse/assets/` and keep the file name.
 - **Add an event skin:** `../docs/STC-UI.md`, section 6.
 

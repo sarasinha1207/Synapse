@@ -10,10 +10,11 @@ export function Card({ className, interactive = true, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "grid content-start gap-3 rounded-stc-lg border border-line bg-white p-5 text-ink-2 shadow-stc-sm",
+        // A dark card: solid --surface blue (a little lighter than the page), faint white border, light text.
+        "grid content-start gap-3 rounded-stc-lg border border-white/10 bg-surface p-5 text-on-dark-muted shadow-stc-sm",
         interactive && [
           "transition-[transform,box-shadow,border-color] duration-200",
-          "hover:-translate-y-[3px] hover:border-brand-line hover:shadow-brand-glow",
+          "hover:-translate-y-[3px] hover:border-brand-on-dark/40 hover:shadow-brand-glow",
           "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         ],
         className,
@@ -26,7 +27,7 @@ export function Card({ className, interactive = true, ...props }: CardProps) {
 export function CardIcon({ className, ...props }: ComponentProps<"span">) {
   return (
     <span
-      className={cn("grid size-11 place-items-center rounded-xl bg-brand-tint text-brand ring-1 ring-brand-line", className)}
+      className={cn("grid size-11 place-items-center rounded-xl bg-brand/25 text-brand-on-dark ring-1 ring-white/10", className)}
       {...props}
     />
   );

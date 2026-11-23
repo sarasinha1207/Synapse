@@ -19,27 +19,35 @@ function initials(name: string): string {
 }
 
 /**
- * A team member: initials avatar (swap for a photo later), name and position.
- * The avatar is decorative: the name and position beside it say everything.
+ * Round initials avatar (swap for a photo later). Decorative: the name beside it says who it is.
+ * `highlight` fills it with the brand colour and an amber ring, for the people who lead the club.
  */
+export function Avatar({ name, highlight = false, className }: { name: string; highlight?: boolean; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid size-14 flex-none place-items-center rounded-full text-lg font-bold",
+        highlight ? "bg-brand text-on-brand ring-2 ring-accent ring-offset-2 ring-offset-surface" : "bg-brand/25 text-brand-on-dark",
+        className,
+      )}
+    >
+      {initials(name)}
+    </span>
+  );
+}
+
+/** A team member: avatar, name and position. */
 export function PersonCard({ name, position, highlight = false }: PersonCardProps) {
   return (
     <Card interactive={false} className="flex h-full items-center gap-4 p-5">
-      <span
-        aria-hidden
-        className={cn(
-          "grid size-14 flex-none place-items-center rounded-full text-lg font-bold",
-          highlight ? "bg-brand text-on-brand ring-2 ring-accent ring-offset-2" : "bg-brand-tint text-brand",
-        )}
-      >
-        {initials(name)}
-      </span>
+      <Avatar name={name} highlight={highlight} />
       <div className="min-w-0">
-        <h3 className="text-h4 font-semibold text-ink">{name}</h3>
+        <h3 className="text-h4 font-semibold text-white">{name}</h3>
         <p
           className={cn(
             "stc-label mt-1.5 inline-block rounded-full px-3 py-1 text-label font-semibold",
-            highlight ? "bg-brand-tint text-brand" : "bg-soft text-muted",
+            highlight ? "bg-brand/25 text-brand-on-dark" : "bg-white/8 text-on-dark-subtle",
           )}
         >
           {position}

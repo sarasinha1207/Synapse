@@ -60,7 +60,11 @@
   --color-ink-2: #2b3252; /* body copy (12.5:1) */
   --color-muted: #4a5172; /* secondary copy, captions (7.7:1) */
   --color-line: #e3e6f2; /* borders, dividers */
-  --color-on-dark-muted: #d4d8ec;
+  --color-on-dark-muted: #d4d8ec; /* body text on the dark page and on dark cards */
+  --color-on-dark-subtle: #aab3d6; /* secondary text on dark cards: labels, hints, captions (about 6.6:1 on --surface) */
+  --color-field-on-dark: #8a93b8; /* form control borders on dark cards (about 4.5:1; controls need 3:1) */
+  --color-danger-on-dark: #fca5a5; /* error text and invalid borders on dark cards */
+  --color-success-on-dark: #86efac; /* confirmation text on dark cards */
 
   /* Form fields and status messages (all checked against WCAG AA) */
   --color-field: #6b7390; /* input borders. 4.7:1 on white; UI boundaries need >= 3:1 (--color-line is only 1.3:1) */
@@ -117,6 +121,8 @@
   --page-1: color-mix(in oklch, var(--brand) 20%, var(--color-ink)); /* dark blue: top 40% of the page */
   --page-2: color-mix(in oklch, var(--color-ink), black 20%); /* darker blue: next 40% */
   --page-3: color-mix(in oklch, var(--color-ink), black 50%); /* darkest blue: last 20% and the footer */
+  /* Cards, form fields' card, pills and tags: a solid blue a little lighter than the top of the page. */
+  --surface: color-mix(in oklch, var(--page-1), white 7%);
 }
 
 /* `inline` makes utilities read var(--brand) at the point of use, so a
@@ -128,6 +134,7 @@
 
   --color-brand: var(--brand);
   --color-brand-on-dark: var(--brand-on-dark);
+  --color-surface: var(--surface);
   --color-on-brand: var(--on-brand);
   --color-accent: var(--accent);
   --color-brand-hover: var(--brand-hover);

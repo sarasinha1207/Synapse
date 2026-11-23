@@ -43,8 +43,8 @@ export function EventGrid({ items, status }: { items: EventItem[]; status: "Upco
 
 export function EmptyNote({ children }: { children: string }) {
   return (
-    <Card interactive={false} className="mx-auto flex max-w-xl items-center justify-center gap-3 text-center text-muted">
-      <CalendarX aria-hidden className="size-5 flex-none text-brand" />
+    <Card interactive={false} className="mx-auto flex max-w-xl items-center justify-center gap-3 text-center text-on-dark-subtle">
+      <CalendarX aria-hidden className="size-5 flex-none text-brand-on-dark" />
       {children}
     </Card>
   );

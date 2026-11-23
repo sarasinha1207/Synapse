@@ -31,7 +31,9 @@ export function FilterChips<T extends string>({ label, options, value, onChange 
             onClick={() => onChange(option.value)}
             className={cn(
               "inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-              selected ? "border-brand bg-brand text-on-brand" : "border-field bg-white text-ink hover:bg-brand-tint",
+              selected
+                ? "border-brand bg-brand text-on-brand"
+                : "border-white/20 bg-white/5 text-on-dark-muted hover:border-white/40 hover:bg-white/10 hover:text-white",
             )}
           >
             {option.label}
@@ -39,7 +41,7 @@ export function FilterChips<T extends string>({ label, options, value, onChange 
               <span
                 className={cn(
                   "rounded-full px-1.5 text-xs font-semibold",
-                  selected ? "bg-white/20 text-on-brand" : "bg-soft text-muted",
+                  selected ? "bg-white/20 text-on-brand" : "bg-white/10 text-on-dark-subtle",
                 )}
               >
                 {option.count}

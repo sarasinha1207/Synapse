@@ -43,21 +43,21 @@ export function ResourceCard({
   return (
     <Card className="flex h-full flex-col gap-5 p-5">
       <div className="flex items-start gap-3.5">
-        <span className="grid size-11 flex-none place-items-center rounded-stc bg-brand-tint text-brand">
+        <span className="grid size-11 flex-none place-items-center rounded-stc bg-brand/25 text-brand-on-dark ring-1 ring-white/10">
           <FileText aria-hidden className="size-6" strokeWidth={1.75} />
         </span>
         <div className="grid min-w-0 gap-2">
           {sample ? (
-            <span className="stc-label w-fit rounded-full border border-field px-3 py-1 text-label font-medium text-muted">
+            <span className="stc-label w-fit rounded-full border border-white/25 px-3 py-1 text-label font-medium text-on-dark-subtle">
               Sample
             </span>
           ) : null}
-          <h3 className="text-h4 font-semibold text-ink">{title}</h3>
+          <h3 className="text-h4 font-semibold text-white">{title}</h3>
         </div>
       </div>
 
       {/* Icons only: the captions (Document, Category, Provided on) are still read aloud by screen readers. */}
-      <dl className="grid gap-3.5 border-t border-line pt-5">
+      <dl className="grid gap-3.5 border-t border-white/10 pt-5">
         <InfoRow icon={File} label="Document" iconOnly>
           {/* Offer a line-break point after each underscore so long names wrap between words, not mid-word. */}
           {fileName.split("_").map((part, i, all) => (
@@ -70,10 +70,10 @@ export function ResourceCard({
               ) : null}
             </span>
           ))}
-          {fileSize ? <span className="block text-sm font-normal text-muted">{fileSize}</span> : null}
+          {fileSize ? <span className="block text-sm font-normal text-on-dark-subtle">{fileSize}</span> : null}
         </InfoRow>
         <InfoRow icon={Tag} label="Category" iconOnly>
-          <span className="stc-label inline-block rounded-full bg-brand-tint px-3 py-1 text-label font-semibold text-brand">
+          <span className="stc-label inline-block rounded-full bg-brand/25 px-3 py-1 text-label font-semibold text-brand-on-dark">
             {categoryLabel}
           </span>
         </InfoRow>
@@ -82,7 +82,7 @@ export function ResourceCard({
         </InfoRow>
       </dl>
 
-      <div className="mt-auto flex flex-wrap gap-2.5 border-t border-line pt-5">
+      <div className="mt-auto flex flex-wrap gap-2.5 border-t border-white/10 pt-5">
         {viewHref ? (
           <Button href={viewHref} external variant="secondary" className={actionClass}>
             <Eye aria-hidden className="size-4" />
@@ -97,7 +97,7 @@ export function ResourceCard({
             className={cn(
               buttonVariants({ variant: "secondary" }),
               actionClass,
-              "cursor-not-allowed opacity-50 hover:border-line hover:bg-white",
+              "cursor-not-allowed opacity-50 hover:border-white/25 hover:bg-white/5",
             )}
           >
             <Eye aria-hidden className="size-4" />

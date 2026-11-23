@@ -23,17 +23,17 @@ export function EventCard({ title, about, speaker, date, time, platform, status,
     <Card className="flex h-full flex-col gap-5 p-6">
       <div className="grid gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="stc-label inline-flex items-center gap-2 rounded-full bg-brand-tint px-3 py-1.5 text-label font-semibold text-brand">
+          <span className="stc-label inline-flex items-center gap-2 rounded-full bg-brand/25 px-3 py-1.5 text-label font-semibold text-brand-on-dark">
             {status === "Upcoming" ? <span aria-hidden className="size-1.5 rounded-full bg-accent" /> : null}
             {status}
           </span>
           {sample ? (
-            <span className="stc-label rounded-full border border-field px-3 py-1.5 text-label font-medium text-muted">Sample</span>
+            <span className="stc-label rounded-full border border-white/25 px-3 py-1.5 text-label font-medium text-on-dark-subtle">Sample</span>
           ) : null}
         </div>
-        <h3 className="text-h3 font-semibold text-ink">{title}</h3>
+        <h3 className="text-h3 font-semibold text-white">{title}</h3>
       </div>
-      <dl className="grid gap-4 border-t border-line pt-5">
+      <dl className="grid gap-4 border-t border-white/10 pt-5">
         <InfoRow icon={CalendarDays} label="Date">
           {date}
         </InfoRow>
@@ -47,7 +47,7 @@ export function EventCard({ title, about, speaker, date, time, platform, status,
           {speaker}
         </InfoRow>
         <InfoRow icon={Info} label="About">
-          <span className="font-normal text-ink-2">{about}</span>
+          <span className="font-normal text-on-dark-muted">{about}</span>
         </InfoRow>
       </dl>
     </Card>

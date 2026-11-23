@@ -122,6 +122,7 @@ export const eventsPreview = {
 /**
  * Team members, in this order, as provided by the club (position: Coordinator, Sub Coordinator or Member).
  * To add a person, add a line. Anyone whose position is not "Member" gets the highlighted avatar.
+ * Anyone with an `email` is also listed on the Contact page under "Talk to a coordinator".
  * Photos are not used yet: avatars show initials.
  */
 export const team = {
@@ -130,13 +131,13 @@ export const team = {
   accent: "team",
   description: "The people who run Synapse.",
   members: [
-    { name: "Md Huzaifa Ansari", position: "Coordinator" },
-    { name: "Sharma Parvinkumar Madanlal", position: "Sub Coordinator" },
+    { name: "Md Huzaifa Ansari", position: "Coordinator", email: "md_ua2503cdh177@iitp.ac.in" },
+    { name: "Sharma Parvinkumar Madanlal", position: "Sub Coordinator", email: "sharma_ua2503cdh272@iitp.ac.in" },
     { name: "Piyush Raj", position: "Member" },
     { name: "Sara Sinha", position: "Member" },
     { name: "Atishay Jain", position: "Member" },
     { name: "Dhrubajyoti Chakraborty", position: "Member" },
-  ] as { name: string; position: string }[],
+  ] as { name: string; position: string; email?: string }[],
 };
 
 export type BelongingIcon = "council" | "wing" | "club";

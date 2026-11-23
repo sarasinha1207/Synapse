@@ -3,14 +3,14 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Shared look for text fields, selects and text areas.
- * The border uses --color-field (4.84:1 on white), not --color-line (1.24:1): WCAG requires 3:1 for the
- * boundary of a form control. Errors switch the border to --color-danger via aria-invalid.
+ * Shared look for text fields, selects and text areas, on a dark card: a faint glass fill and white text.
+ * The border uses --color-field-on-dark (about 4.5:1 on the card): WCAG requires 3:1 for the boundary of a form
+ * control. Errors switch the border to --color-danger-on-dark via aria-invalid.
  */
 export const controlClass =
-  "w-full rounded-stc border border-field bg-white px-4 py-3 text-base text-ink transition-colors placeholder:text-muted hover:border-ink-2 " +
-  "focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand " +
-  "aria-[invalid=true]:border-danger disabled:cursor-not-allowed disabled:bg-soft";
+  "w-full rounded-stc border border-field-on-dark bg-white/5 px-4 py-3 text-base text-white transition-colors placeholder:text-on-dark-subtle hover:border-on-dark-muted " +
+  "focus-visible:border-brand-on-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-on-dark " +
+  "aria-[invalid=true]:border-danger-on-dark disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(controlClass, className)} {...props} />;
@@ -43,11 +43,11 @@ interface FieldProps {
 export function Field({ id, label, hint, error, required, children }: FieldProps) {
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-sm font-medium text-white">
         {label}
         {required ? (
           <>
-            <span aria-hidden className="text-danger">
+            <span aria-hidden className="text-danger-on-dark">
               {" "}
               *
             </span>
@@ -56,13 +56,13 @@ export function Field({ id, label, hint, error, required, children }: FieldProps
         ) : null}
       </label>
       {hint ? (
-        <p id={`${id}-hint`} className="text-sm text-muted">
+        <p id={`${id}-hint`} className="text-sm text-on-dark-subtle">
           {hint}
         </p>
       ) : null}
       {children}
       {error ? (
-        <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm text-danger">
+        <p id={`${id}-error`} className="flex items-start gap-1.5 text-sm text-danger-on-dark">
           <CircleAlert aria-hidden className="mt-0.5 size-4 flex-none" />
           {error}
         </p>

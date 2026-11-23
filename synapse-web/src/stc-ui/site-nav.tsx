@@ -21,6 +21,10 @@ interface SiteNavProps {
   cta?: NavLink;
 }
 
+/** The CTA button gets an amber ring while you are on its page (for example Contact Us on /contact). */
+const ctaCurrentRing =
+  "aria-[current=page]:ring-2 aria-[current=page]:ring-accent aria-[current=page]:ring-offset-2 aria-[current=page]:ring-offset-(--page-1)";
+
 /** "/" matches only itself; any other route also matches its sub-pages. */
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -85,14 +89,21 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
               href={link.href}
               onClick={close}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
-              className="block rounded-stc px-3.5 py-2 text-sm font-medium text-on-dark-muted hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              className={cn(
+                "relative block rounded-stc px-3.5 py-2 text-sm font-medium text-on-dark-muted transition-colors",
+                // Hover: lighter background and an amber bar growing from the centre (half width).
+                "hover:bg-white/8 hover:text-white",
+                "after:pointer-events-none after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-200 hover:after:scale-x-50 motion-reduce:after:transition-none",
+                // Current page: a soft blue pill with a fine ring, white text and the full amber bar.
+                "aria-[current=page]:bg-brand/30 aria-[current=page]:text-white aria-[current=page]:ring-1 aria-[current=page]:ring-brand-on-dark/35 aria-[current=page]:ring-inset aria-[current=page]:after:scale-x-100",
+              )}
             >
               {link.label}
             </AppLink>
           ))}
           {cta ? (
             <span className="mt-2 md:hidden">
-              <Button href={cta.href} onClick={close} aria-current={ctaCurrent} className="w-full">
+              <Button href={cta.href} onClick={close} aria-current={ctaCurrent} className={cn("w-full", ctaCurrentRing)}>
                 {cta.label}
               </Button>
             </span>
@@ -100,7 +111,7 @@ export function SiteNav({ brand, links, cta }: SiteNavProps) {
         </nav>
 
         {cta ? (
-          <Button href={cta.href} size="sm" aria-current={ctaCurrent} className="hidden md:inline-flex">
+          <Button href={cta.href} size="sm" aria-current={ctaCurrent} className={cn("hidden md:inline-flex", ctaCurrentRing)}>
             {cta.label}
           </Button>
         ) : null}

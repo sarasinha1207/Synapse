@@ -9,7 +9,8 @@ export const buttonVariants = cva(
       variant: {
         primary:
           "bg-brand text-on-brand shadow-[0_8px_18px_-8px_color-mix(in_oklch,var(--brand)_70%,transparent)] hover:bg-brand-hover",
-        secondary: "border-line bg-white text-ink hover:border-brand-line hover:bg-brand-tint",
+        /** Second action on a dark card or the dark page: faint glass fill, light border, white text. */
+        secondary: "border-white/25 bg-white/5 text-white hover:border-white/45 hover:bg-white/10",
         /** White button for use on a --brand background (CTA band). */
         light: "bg-white text-brand-deep hover:bg-brand-tint",
         /** Outlined button for use on a --brand background (CTA band). */

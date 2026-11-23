@@ -150,7 +150,7 @@ Each component lists what it is, how it is built, and the rules that keep it con
   - STC badge: 40 px rounded square, white background (the STC logo is a white JPG), small shadow, links to the STC site.
   - Divider: 1 px wide, 28 px tall, `line` colour.
   - Club lockup: club mark (40 px tall), club name, and a one-line descriptor in label style (10 px, uppercase, muted).
-- Links are real routes (Home, Resources...): 14 px / 500, padding 8 x 14 px, radius 10. Text `on-dark-muted`; hover = 10%-white background and white text. The current page is worked out from the URL and shown with a 10%-white background, white text, an `--accent` underline and `aria-current="page"`.
+- Links are real routes (Home, Resources...): 14 px / 500, padding 8 x 14 px, radius 10. Text `on-dark-muted`. **Hover:** an 8%-white background, white text, and a 2 px `--accent` bar under the label that grows from the centre to half width (200 ms; instant for reduced motion). **Current page** (worked out from the URL, marked `aria-current="page"`): a `--brand` pill at 30% with a fine inset `--brand-on-dark` ring, white text, and the amber bar at full width. The CTA button gets a 2 px `--accent` ring while you are on its page.
 - One optional primary CTA button (small size) at the right from 832 px up. The reference site uses it for **Contact Us**, the way the STC site uses a button for its Brochure.
 - Below 832 px: links collapse behind a 40 px menu button. The panel opens full width under the bar, repeats the CTA at the bottom, closes on Escape or after a tap, and the button carries `aria-expanded` and an accurate label.
 
@@ -160,7 +160,7 @@ All calls to action are links styled as buttons (to a section, a form, or anothe
 | Variant | Look | Where |
 |---|---|---|
 | `primary` | `--brand` fill, white text, `--brand-hover` on hover | Main action |
-| `secondary` | white fill, `line` border, ink text; hover = `--brand-tint` fill and `--brand-line` border | Second action beside a primary |
+| `secondary` | 5%-white glass fill, 25%-white border, white text; hover = 10%-white fill, 45%-white border | Second action on a dark card (for example View on a resource card) |
 | `light` | white fill, `--brand-deep` text | Primary action **on a brand background** (CTA band) |
 | `outlineLight` | transparent, 55% white border, white text | Second action on a brand background **or on the dark page** (hero, 404), so the filled primary stays the one that stands out |
 
@@ -174,8 +174,8 @@ Eyebrow pill, then a white h2 whose **last words are in `--brand-on-dark`** (lig
 Example: "Learn it, build it, **break it**".
 
 ### 4.5 Card (`card.tsx`)
-White background, 1 px `line` border, radius 10, small shadow, 24 px padding. On hover it lifts 3 px, gains the medium shadow and a `--brand-line` border over 200 ms (the movement is removed for visitors who prefer reduced motion). Boxes that are not clickable (a form, a list of facts) switch the hover off so they do not look like links.
-Icon tile: 44 px square, radius 10, `--brand-tint` background, `--brand` icon (24 px, 1.75 stroke).
+**Dark card**, made for the dark page: solid `--surface` background (the top page blue lightened 7%, opaque so the animated background never shows through text), 1 px 10%-white border, radius 18, small shadow, 20 px padding. Text inside: white headings, `on-dark-muted` body text, `on-dark-subtle` labels and captions (about 6.6:1), `--brand-on-dark` accents. Pills and status tags are `--brand` at 25% with `--brand-on-dark` text; dividers are 10% white. On hover a clickable card lifts 3 px and gains a `--brand-on-dark` border and the brand glow (the movement is removed for reduced motion). Boxes that are not clickable (a form, a list of facts) switch the hover off.
+Icon tile: 44 px square, `--brand` at 25% with a 10%-white ring, `--brand-on-dark` icon (24 px, 1.75 stroke).
 
 ### 4.6 Facts strip (`facts-strip.tsx`), an event pattern
 A single bordered box (radius 18, small shadow) holding label/value pairs such as **Format / Duration / Participation / Registration**. Four across on desktop; 2 x 2 on phones. Label = label style in `muted`; value = 600 weight, `ink`.
@@ -192,7 +192,7 @@ The darkest page blue (`--page-3`), the colour the page ends on, so there is no 
 ### 4.10 Reveal on scroll (`reveal.tsx`)
 Content fades in and rises 8 px (250 ms, ease-out, once) as soon as it enters the view. Keep it short: after a jump to a section, cards must not look faded or unloaded.
 
-**Background motion.** One animated layer runs behind the whole site, every page and section, except the header and footer, which are solid and cover it: a fixed full-screen canvas (`synapse/neural-background.tsx`, rendered once in `app/layout.tsx`) with four kinds of motion, all small or line-based so there are no light patches: a slowly drifting neural network (links at most 22% opacity, so text stays readable), amber signals running along its links, twinkling star specks, and an occasional shooting star. It holds 60 fps on a 4x-slowed phone and a 1920 px desktop, stops while the tab is hidden, and shows one still frame for reduced-motion visitors. Sections, page headers and the CTA band have no background effects of their own. Reveal rules: never use it above the fold (it must not delay the hero), skip it entirely for reduced-motion visitors, and make content visible when JavaScript is off.
+**Background motion.** One animated layer runs behind the whole site, every page and section, except the header and footer, which are solid and cover it: a fixed full-screen canvas (`synapse/site-background.tsx`, rendered once in `app/layout.tsx`). It runs the neural-network animation (`synapse/backgrounds/network.ts`): a slowly drifting web of neurons, amber signals running along its links, twinkling star specks and an occasional shooting star. All small dots and lines (no light patches), links at most 22% opacity so text stays readable, 60 fps on a 4x-slowed 1920 px desktop. `backgrounds/run-canvas.ts` sizes the canvas, stops it while the tab is hidden and shows one still frame for reduced-motion visitors. Sections, page headers and the CTA band have no background effects of their own. Reveal rules: never use it above the fold (it must not delay the hero), skip it entirely for reduced-motion visitors, and make content visible when JavaScript is off.
 
 ### 4.11 Container (`container.tsx`)
 `max-width: 72rem`, centred, with the responsive gutter from 3.3. Every section wraps its content in it.
@@ -207,7 +207,7 @@ The standard page section: top and bottom padding from 3.3, content inside the c
 Text placed straight on the page is light: white headings, `--brand-on-dark` accent words, `on-dark-muted` body text (all at least 5:1 on every band). Cards, the form and the CTA band keep their own backgrounds and dark text. Secondary buttons on the page use `outlineLight`. The focus ring is two-tone (`--brand-on-dark` outline around an `ink` halo) so it shows on the dark page and on white cards.
 
 ### 4.14 Page header (`page-header.tsx`)
-The opening band of every **inner** page (Resources, Contact...): centred eyebrow pill, two-tone h1 at page-title size (36 to 56 px), one lead paragraph, on the page background (no band colour of its own). The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
+The opening band of every **inner** page (Resources, Contact...): an optional centred eyebrow pill (Events and Resources leave it out; Contact and the 404 keep it), two-tone h1 at page-title size (36 to 56 px), one lead paragraph, on the page background (no band colour of its own). Its bottom padding (24 to 40 px) is smaller than a section's, so the content starts soon after the title. The home page keeps the larger hero; inner pages use this smaller header so the content starts sooner.
 
 ### 4.15 Info row, event card, resource card and filter chips (`info-row.tsx`, `event-card.tsx`, `resource-card.tsx`, `filter-chips.tsx`)
 **Info row.** One fact with its own icon: a 36 px rounded tile in `--brand-tint` holding an 18 px `--brand` icon, then a label (label style, `muted`) above the value (500 weight, `ink`). In "icon only" mode the caption is hidden visually (screen readers still read it) and only the icon and value show; long values such as file names wrap instead of spilling out of the card. Every row of every card uses it, so each kind of information has the same icon everywhere (speaker = microphone, date = calendar, time = clock, platform = screen, document = file, category = tag).
@@ -221,8 +221,8 @@ The opening band of every **inner** page (Resources, Contact...): centred eyebro
 Shared rules: external links open in a new tab and say so to screen readers; the "Sample" pill marks placeholder content so it cannot be mistaken for real content (remove the flag when the item is real).
 
 ### 4.16 Form controls (`form.tsx`)
-Text input, select and text area share one look: white background, 1 px `field` border (4.84:1, see 3.2), radius 10, padding 10 x 14 px, 16 px text. Focus = `--brand` border plus a 2 px `--brand` outline. Invalid = `danger` border.
-A **field** is a label (14 px / 500; a required field shows a red asterisk and, for screen readers, the words "(required)"), an optional hint (14 px, `muted`), the control, and an error line (icon plus text in `danger`).
+Text input, select and text area share one look, on a dark card: 5%-white glass fill, white text, 1 px `field-on-dark` border (about 4.5:1 on the card; controls need 3:1), radius 10, padding 12 x 16 px, 16 px text, `on-dark-subtle` placeholder. Focus = `--brand-on-dark` border plus a 2 px `--brand-on-dark` outline. Invalid = `danger-on-dark` border.
+A **field** is a white label (14 px / 500; a required field shows a light-red asterisk and, for screen readers, the words "(required)"), an optional hint (14 px, `on-dark-subtle`), the control, and an error line (icon plus text in `danger-on-dark`). Result messages are tinted boxes: `success-on-dark` or `danger-on-dark` text on a 10% tint of the same colour.
 Rules for forms:
 - Say what is wrong in words, next to the field (never by colour alone). Mark the control `aria-invalid` and link its hint and error with `aria-describedby`.
 - After a failed submit: move focus to the first field to fix, **keep everything the visitor typed** (including a chosen option in a select), and show a summary message at the top (`role="alert"`).
@@ -259,7 +259,7 @@ Anchors: `#about`, `#focus`, `#events`, `#team`, `#belonging`.
 ### 5.2 Events and Resources pages ("list" pages)
 Page header, then the lists, then (on Resources) a closing CTA band that points to Contact. The page header and every section use the normal padding (no tightened first section).
 - **Events:** two sections, **Upcoming events** and **Past events**, each a grid of event cards. Upcoming is sorted soonest first and past most recent first; an event moves from one to the other by itself (3 hours after it starts), so the page is rebuilt at least hourly. Each section has a friendly empty message.
-- **Resources:** a single **Browse resources** section with the category filter above one grid of resource cards. Categories are a fixed list (Study material, Revision material, Quiz, Roadmap, Cheat sheet) plus "All". Documents are PDFs kept in the site's `public/resources` folder.
+- **Resources:** one section with no visible heading (a screen-reader-only "Documents" h2): the category filter, showing every category with its count, sits right under the page header, above one grid of resource cards. Categories are a fixed list (Study material, Revision material, Quiz, Roadmap, Cheat sheet) plus "All". Documents are PDFs kept in the site's `public/resources` folder.
 - Cards sit in the **centred card grid** (4.17): equal-width cards, three across on a wide screen, and a short last row or a single card stays in the middle of the page.
 - Everything is filled from typed data files; adding an item means adding one entry.
 

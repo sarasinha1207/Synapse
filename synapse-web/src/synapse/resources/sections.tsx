@@ -3,8 +3,7 @@ import path from "node:path";
 import { Button } from "@/stc-ui/button";
 import { CtaBand } from "@/stc-ui/cta-band";
 import { Section } from "@/stc-ui/section";
-import { SectionHead } from "@/stc-ui/section-head";
-import { resourceItems, resourcesHelp, resourcesList } from "../content/resources";
+import { resourceItems, resourcesHelp } from "../content/resources";
 import { ResourceBrowser } from "./browser";
 
 /**
@@ -26,7 +25,11 @@ export function ResourcesList() {
   const items = resourceItems.map((item) => ({ ...item, fileSize: fileSize(item.downloadHref) }));
   return (
     <Section id="documents" aria-labelledby="documents-title">
-      <SectionHead headingId="documents-title" {...resourcesList} />
+      {/* No visible heading: the filters follow the page header directly. This one is for screen readers only, so
+          the headings still go h1 (page) -> h2 (this list) -> h3 (each document). */}
+      <h2 id="documents-title" className="sr-only">
+        Documents
+      </h2>
       <ResourceBrowser items={items} />
     </Section>
   );

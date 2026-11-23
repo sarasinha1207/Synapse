@@ -6,7 +6,7 @@ import emblem from "../assets/synapse-emblem.png";
 import { hero } from "../content/home";
 
 const chip =
-  "absolute rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-ink shadow-stc-md ring-1 ring-line";
+  "absolute rounded-full bg-surface px-3.5 py-1.5 text-sm font-semibold text-white shadow-stc-md ring-1 ring-white/15";
 
 /**
  * The Synapse emblem card (304x375), framed by two faint rings and two small tags. It drifts gently up and

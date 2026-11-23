@@ -21,7 +21,6 @@ export interface EventItem {
 }
 
 export const eventsHeader = {
-  eyebrow: "Events",
   before: "Webinars and events, ",
   accent: "past and upcoming",
   lead: "Everything Synapse has organised, and what is coming next: speakers, dates, timings and where to join.",

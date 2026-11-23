@@ -19,7 +19,7 @@
  *  3. Newest first is the usual order, but the order here is the order on the page.
  */
 
-/** The fixed categories. To add one later, add a line here. A category shows in the filter once it has a document. */
+/** The fixed categories, all shown in the filter (with a count, even when 0). To add one later, add a line here. */
 export const resourceCategories = [
   { id: "study", label: "Study material" },
   { id: "revision", label: "Revision material" },
@@ -42,17 +42,9 @@ export interface ResourceItem {
 }
 
 export const resourcesHeader = {
-  eyebrow: "Resources",
   before: "Everything we share, ",
   accent: "in one place",
   lead: "Study material, revision guides, quizzes, roadmaps and cheat sheets. Filter by type, view a document online, or download it.",
-};
-
-export const resourcesList = {
-  eyebrow: "Documents",
-  before: "Browse ",
-  accent: "resources",
-  description: "Pick a category to narrow the list.",
 };
 
 // The two documents provided so far. The dates are the files' own "last modified" dates: change them to the day

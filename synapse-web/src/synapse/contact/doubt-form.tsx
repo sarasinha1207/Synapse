@@ -21,7 +21,9 @@ function Banner({ tone, ref, children }: { tone: "success" | "error"; ref: Ref<H
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "flex items-start gap-2 rounded-stc border px-4 py-3 text-sm",
-        tone === "success" ? "border-success bg-success-tint text-success" : "border-danger bg-danger-tint text-danger",
+        tone === "success"
+          ? "border-success-on-dark/40 bg-success-on-dark/10 text-success-on-dark"
+          : "border-danger-on-dark/40 bg-danger-on-dark/10 text-danger-on-dark",
       )}
     >
       <Icon aria-hidden className="mt-0.5 size-4 flex-none" />
@@ -150,7 +152,7 @@ export function DoubtForm() {
           )}
           {pending ? doubtForm.sending : doubtForm.submit}
         </button>
-        <p className="text-sm text-muted">{doubtForm.privacy}</p>
+        <p className="text-sm text-on-dark-subtle">{doubtForm.privacy}</p>
       </div>
     </form>
   );
