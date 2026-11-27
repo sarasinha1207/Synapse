@@ -1,4 +1,4 @@
-/** Contact Us page copy: the doubt form, the coordinators card, "other ways to reach us" and "what happens next". */
+/** Contact Us page copy: the doubt form, the coordinators card and "other ways to reach us". */
 import { reach } from "./site";
 
 export const contactHeader = {
@@ -24,15 +24,10 @@ export const doubtForm = {
     name: { label: "Your name" },
     email: { label: "Your email", hint: "We will reply to this address." },
     topic: { label: "What is it about?", placeholder: "Choose a topic" },
-    message: {
-      label: "Your doubt",
-      hint: "Be as specific as you can: what you tried and where you got stuck.",
-    },
+    message: { label: "Your doubt" },
   },
   submit: "Send doubt",
   sending: "Sending…",
-  // DRAFT: confirm this matches how the club really handles the details people send.
-  privacy: "Your name and email are used only to reply to your doubt.",
   messages: {
     success: "Thanks! Your doubt has been sent. A Synapse member will reply by email.",
     validation: "Some details need fixing. Please check the highlighted fields.",
@@ -47,20 +42,13 @@ export const contactCoordinators = {
   text: "For questions about the club or its events, write to a coordinator directly.",
 };
 
-/** What happens after someone sends the form. Keep it to what really happens (no promised reply time). */
-export const contactSteps = {
-  title: "What happens next",
-  steps: [
-    "You send your doubt with the form.",
-    "A Synapse member reads it and works out an answer.",
-    "The answer reaches you by email.",
-  ],
+/** The club's WhatsApp community: a highlighted card at the top of the right column on the Contact page. */
+export const contactCommunity = {
+  title: "Join our WhatsApp community",
+  text: "Stay up to date with Synapse and talk with other members.",
+  action: { label: "Join on WhatsApp", href: "https://chat.whatsapp.com/HLobDBgihPtDDuvktFfpOr" },
 };
 
 export const contactAside = {
   title: "Other ways to reach us",
-  beforeAsking: {
-    text: "Your answer may already be in our shared notes or past quizzes.",
-    link: { label: "Browse Resources", href: "/resources" },
-  },
 };

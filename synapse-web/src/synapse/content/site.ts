@@ -25,6 +25,15 @@ export const reach = {
     { label: "TATVA", email: "tatva@iitp.ac.in" },
     { label: "STC", email: "stc_iitp@iitp.ac.in" },
   ],
+  /** STC's social accounts: on the Contact page ("Other ways to reach us") and in the footer's STC column. */
+  socials: [
+    { label: "Instagram", note: "STC", href: "https://www.instagram.com/stc_iitp_cet/" },
+    {
+      label: "LinkedIn",
+      note: "STC",
+      href: "https://www.linkedin.com/company/stc-iitp-hybrid-programs/posts/?feedView=all",
+    },
+  ],
 };
 
 /** The 404 page (app/not-found.tsx), shown for any address that does not exist. */
@@ -55,11 +64,7 @@ export const footer = {
         { label: "Student Technical Council", href: "https://www.stciitphybrid.in/" },
         { label: "TATVA wing", href: "https://www.stciitphybrid.in/wings/tatva" },
         { label: "STC events", href: "https://www.stciitphybrid.in/events" },
-        { label: "STC on Instagram", href: "https://www.instagram.com/stc_iitp_cet/" },
-        {
-          label: "STC on LinkedIn",
-          href: "https://www.linkedin.com/company/stc-iitp-hybrid-programs/posts/?feedView=all",
-        },
+        ...reach.socials.map((social) => ({ label: `${social.note} on ${social.label}`, href: social.href })),
       ],
     },
   ] satisfies FooterColumn[],

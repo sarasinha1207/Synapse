@@ -56,7 +56,9 @@ export function DoubtForm() {
   const invalid = (field: DoubtField) => (errors[field] ? true : undefined);
 
   return (
-    <form action={formAction} noValidate className="grid gap-5">
+    // A flex column that fills its card: the message box grows into any spare height (see the message field below),
+    // so the form card can end level with the cards beside it without an empty gap.
+    <form action={formAction} noValidate className="flex flex-1 flex-col gap-5">
       {state.status === "success" ? (
         <Banner tone="success" ref={bannerRef}>
           {state.message ?? doubtForm.messages.success}
@@ -118,7 +120,13 @@ export function DoubtForm() {
         </Select>
       </Field>
 
-      <Field id="doubt-message" label={fields.message.label} hint={fields.message.hint} required error={errors.message}>
+      <Field
+        id="doubt-message"
+        label={fields.message.label}
+        required
+        error={errors.message}
+        className="flex flex-1 flex-col"
+      >
         <Textarea
           id="doubt-message"
           name="message"
@@ -127,7 +135,8 @@ export function DoubtForm() {
           maxLength={limits.messageMax}
           defaultValue={values?.message}
           aria-invalid={invalid("message")}
-          aria-describedby={describedBy("doubt-message", { hint: fields.message.hint, error: errors.message })}
+          aria-describedby={describedBy("doubt-message", { error: errors.message })}
+          className="flex-1"
         />
       </Field>
 
@@ -139,21 +148,18 @@ export function DoubtForm() {
         </label>
       </div>
 
-      <div className="grid gap-3">
-        <button
-          type="submit"
-          disabled={pending}
-          className={cn(buttonVariants(), "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:justify-self-start")}
-        >
-          {pending ? (
-            <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />
-          ) : (
-            <Send aria-hidden className="size-4" />
-          )}
-          {pending ? doubtForm.sending : doubtForm.submit}
-        </button>
-        <p className="text-sm text-on-dark-subtle">{doubtForm.privacy}</p>
-      </div>
+      <button
+        type="submit"
+        disabled={pending}
+        className={cn(buttonVariants(), "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start")}
+      >
+        {pending ? (
+          <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />
+        ) : (
+          <Send aria-hidden className="size-4" />
+        )}
+        {pending ? doubtForm.sending : doubtForm.submit}
+      </button>
     </form>
   );
 }

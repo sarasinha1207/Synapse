@@ -171,7 +171,9 @@ The categories are fixed for now: Study material, Revision material, Quiz, Roadm
 |---|---|
 | Header | "Got a doubt? **Ask us**" |
 | Submit a doubt (form) | Name, email, topic, message. Topics: a concept (AI, ML or deep learning), a quiz or its leaderboard, shared revision material, an event, something else |
-| Other ways to reach us | TATVA and STC emails, the address, and a pointer to Resources |
+| Talk to a coordinator | Md Huzaifa Ansari (Coordinator) and Sharma Parvinkumar Madanlal (Sub Coordinator), each with avatar and email. Taken from the team list in `content/home.ts`: anyone there with an `email` appears here |
+| Other ways to reach us | TATVA and STC emails and the address, then a "Follow STC" row of round Instagram and LinkedIn logo buttons side by side (links from `reach.socials` in `content/site.ts`, also used by the footer; logos in `stc-ui/social-icons.tsx`) |
+| Join our WhatsApp community | Full-width banner under the form with a "Join on WhatsApp" button to the club's community link (set in `content/contact.ts`, `contactCommunity`) |
 
 The form checks the details on the server, tells the visitor exactly what to fix (and keeps what they typed), then forwards the doubt as JSON to the address in the `DOUBTS_WEBHOOK_URL` setting. **Until that setting is filled in, the form tells visitors it is not switched on yet and shows the TATVA email instead.** See the README in `synapse-web/` for setup, including a Google Sheets recipe.
 
@@ -187,7 +189,7 @@ All text lives in typed files, one per page, in `synapse-web/src/synapse/content
 | `home.ts` | Hero, About, Key focus areas, the Events preview wording, the team list, "Where we belong" |
 | `events.ts` | The Events page: every event (heading, about, speaker, start date and time, platform) |
 | `resources.ts` | The Resources page: the fixed categories and every document (title, file name, category, date, Drive link, download path) |
-| `contact.ts` | Contact header, form labels, topic list, privacy line, success and error messages |
+| `contact.ts` | Contact header, form labels, topic list, success and error messages, card titles, WhatsApp link |
 
 **Facts that come from the STC site (safe to keep):**
 - Club description: "AI, ML & Deep Learning Club", "The AI/ML Club"
@@ -199,7 +201,7 @@ All text lives in typed files, one per page, in `synapse-web/src/synapse/content
 - Hero headline "Learn AI by **building it**"
 - The second About paragraph and the four focus-area descriptions (written from the STC page plus what the club shares and runs)
 - All three Events: each shows a **Sample** tag until you remove `sample: true`. (The two resource documents are real, but their dates and Drive links still need confirming)
-- Resources and Contact intro lines, and the privacy line under the form ("Your name and email are used only to reply to your doubt"): confirm it matches how the club really handles these details
+- Resources and Contact intro lines (there is no privacy line under the form any more; if one is wanted, add it back in `contact.ts` and confirm it matches how the club handles names and emails)
 - The promise "a Synapse member will reply by email": confirm the club can keep it
 
 **Adding an event:** copy an entry in `events.ts`, change the text, set `startsAt` (for example `2026-12-15T18:00:00+05:30`), and delete `sample: true`.
@@ -271,7 +273,7 @@ npm run lint && npm run typecheck
 - [ ] Add a photo for each team member (optional) and confirm everyone is happy to be listed by full name
 - [ ] Confirm large PDFs are OK to keep in the site folder (the two so far are 2.3 MB and 5.5 MB)
 - [ ] **Set up where doubts go**: create the destination (for example a Google Sheet via Apps Script) and set `DOUBTS_WEBHOOK_URL` on the host; send a test doubt. Until then the form shows "not switched on yet"
-- [ ] Decide who reads the doubts, who replies, and how fast, then confirm the "a Synapse member will reply" promise and the privacy line under the form
+- [ ] Decide who reads the doubts, who replies, and how fast, then confirm the "a Synapse member will reply" promise
 - [ ] Add Synapse's own email and social links to the footer and the Contact page
 - [ ] Get a larger or transparent emblem from the club (current file is 304 x 375)
 - [ ] Add a social-share image (the favicon is `src/app/icon.png`, made from the emblem)
