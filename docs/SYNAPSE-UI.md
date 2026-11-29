@@ -131,6 +131,7 @@ Synapse has **four pages**. The nav (Home, Events, Resources, and a **Contact Us
 | Hero | - | pale brand blue (`--brand-tint` deepening to `--brand-tint-2`) + dot grid + glow | Left: eyebrow "AI · ML · Deep Learning Club", h1, lead, buttons "Explore resources" and "Ask a doubt", three highlights (Hands-on projects, Shared revision material, Webinars & quizzes). Right: the emblem card in two rings with tags "TATVA wing" and "STC · IIT Patna" | Headline is draft |
 | About | `#about` | white | Left: a lead paragraph and a supporting paragraph. Right: an "At a glance" card (Council, Wing, Focus, each with an icon) | Facts and first paragraph from the STC site; second paragraph is draft |
 | Key focus areas | `#focus` | `tint` | Eight cards: AI & machine learning, Deep learning, Python & libraries, Computer vision, Natural language processing, Projects & research, Webinars & talks, Revision & practice | AI & ML, deep learning and projects come from the STC page; Python, webinars and revision reflect what the club shares and runs; **Computer vision and NLP are drafts: confirm the club covers them or swap the topics**. All descriptions are draft |
+| Roadmap | `#roadmap` | none | Twelve numbered stops on a winding S-curve track (three per row on wide screens, rows alternating direction; one vertical column on smaller screens). Stops 1–2 cover the basics (maths; Python & ML basics); stops 3–12 are Modules 1–10 of the "STC X Synapse AIMLDL Club – 2-Month Roadmap" PDF. Each stop: number, subtitle, heading and topic chips | Edit in `roadmap.ts`; the track adapts to any number of stops. Stops 1–2 are draft (not in the PDF) |
 | Events | `#events` | white | The next (up to three) upcoming event cards and a "See all events" link | Pulled from the Events data, which is **all sample content** for now |
 | Team | `#team` | `dark` | "Meet the team": six people as person cards with initials avatars: Md Huzaifa Ansari (Coordinator), Sharma Parvinkumar Madanlal (Sub Coordinator), Piyush Raj, Sara Sinha, Atishay Jain, Dhrubajyoti Chakraborty (Members) | Names and positions as provided by the club; no photos yet |
 | Where we belong | `#belonging` | white | "Synapse is part of **TATVA**" with three cards: **Purpose of STC** (one central, well-structured platform for students' academic and professional aspirations), **Purpose of TATVA** (technical expertise and a research mindset, bridging academic learning and real-world technology) and **How Synapse completes the vision** (AI/ML is where TATVA's aim happens in practice: learning, projects, revision) | Purposes paraphrased from the STC site; the third card is draft |
@@ -187,6 +188,7 @@ All text lives in typed files, one per page, in `synapse-web/src/synapse/content
 |---|---|
 | `site.ts` | Club name, navigation, footer, address and emails |
 | `home.ts` | Hero, About, Key focus areas, the Events preview wording, the team list, "Where we belong" |
+| `roadmap.ts` | The home page Roadmap: each stop's title, subtitle and topics |
 | `events.ts` | The Events page: every event (heading, about, speaker, start date and time, platform) |
 | `resources.ts` | The Resources page: the fixed categories and every document (title, file name, category, date, Drive link, download path) |
 | `contact.ts` | Contact header, form labels, topic list, success and error messages, card titles, WhatsApp link |
@@ -241,7 +243,7 @@ synapse-web/src/
   synapse/
     theme.css            --brand and the wordmark gradient/font tokens
     content/             all page copy and data, typed: site.ts, home.ts, events.ts, resources.ts, contact.ts
-    home/                Hero, About, Key focus areas, Events preview, Where we belong (+ the floating emblem)
+    home/                Hero, About, Key focus areas, Roadmap, Events preview, Where we belong (+ the floating emblem)
     events/              Upcoming and past events
     resources/           The filterable document list and the help band
     contact/             the doubt form, its server-side validation and the server action
